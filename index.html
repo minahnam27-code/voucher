@@ -1,0 +1,3326 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title id="docTitle">화성상공회의소 사전 기업 분석</title>
+  <!--
+    [이미지] characters/koriyo.png · assets/hscci.png
+    [정부 CSV] data/government-programs.sample.csv 참고 · 서버에서 로드
+    [이름 변경] script 내 APP_BRAND.siteTitle / siteBadge
+  -->
+  <style>
+    :root {
+      --bg-top: #e8f4fc;
+      --bg-bottom: #f5f0ff;
+      --card: #ffffff;
+      --primary: #5b8def;
+      --primary-dark: #3d6fd4;
+      --accent: #7dd3c0;
+      --accent-soft: #b8f0e3;
+      --text: #2c3d50;
+      --muted: #6b7c93;
+      --border: #dbe7f5;
+      --shadow: 0 10px 35px rgba(91, 141, 239, 0.12);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --font: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      min-height: 100dvh;
+      font-family: var(--font);
+      color: var(--text);
+      background: linear-gradient(165deg, var(--bg-top) 0%, var(--bg-bottom) 55%, #fff8f0 100%);
+      line-height: 1.55;
+    }
+
+    .app-shell {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 1.25rem clamp(1rem, 3vw, 2rem) 3rem;
+    }
+
+    header.brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .brand-title {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .brand-title h1 {
+      margin: 0;
+      font-size: clamp(1.15rem, 3vw, 1.45rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      background: rgba(91, 141, 239, 0.12);
+      border: 1px solid rgba(91, 141, 239, 0.25);
+      border-radius: 999px;
+      padding: 0.2rem 0.65rem;
+    }
+
+    .progress-track {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 0.75rem 0.85rem;
+      margin-bottom: 1.25rem;
+      overflow-x: auto;
+    }
+
+    .progress-steps {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-width: max-content;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .progress-step {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.35rem 0.5rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .progress-step.active {
+      background: var(--accent-soft);
+      color: #1f5c4d;
+      font-weight: 700;
+    }
+
+    .progress-step.done {
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+
+    .progress-step.clickable {
+      cursor: pointer;
+    }
+
+    .progress-step.clickable:hover {
+      background: rgba(91, 141, 239, 0.12);
+    }
+
+    .verdict-badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-left: 0.35rem;
+    }
+
+    .verdict-badge.suitable { background: #d4f5e4; color: #1a5c4d; }
+    .verdict-badge.moderate { background: #fff3cd; color: #856404; }
+    .verdict-badge.caution { background: #fde2e7; color: #9b2c3d; }
+    .verdict-badge.unknown { background: #e8eef8; color: #5a6578; }
+
+    .chart-wrap {
+      margin: 0.75rem 0;
+      padding: 0.75rem;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      max-height: 280px;
+    }
+
+    .progress-arrow {
+      color: #c5d3e8;
+      font-size: 0.65rem;
+    }
+
+    .step {
+      display: none;
+    }
+
+    .step.active {
+      display: block;
+      animation: fadeIn 0.35s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .layout-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+    }
+
+    @media (min-width: 800px) {
+      .layout-grid.with-guide {
+        grid-template-columns: 1fr 220px;
+        align-items: start;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 1.35rem 1.4rem;
+    }
+
+    .card h2 {
+      margin: 0 0 0.5rem;
+      font-size: 1.2rem;
+    }
+
+    .card p.lead {
+      margin: 0 0 1rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .koriyo-panel {
+      position: sticky;
+      top: 1rem;
+    }
+
+    .koriyo-figure {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .koriyo-img-wrap {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #dff6ff, #ffeef5);
+      border: 3px solid #fff;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .koriyo-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .koriyo-emoji-fallback {
+      font-size: 3.2rem;
+      line-height: 1;
+      display: none;
+    }
+
+    .koriyo-img-wrap.is-fallback .koriyo-emoji-fallback {
+      display: block;
+    }
+
+    .koriyo-img-wrap.is-fallback img {
+      display: none;
+    }
+
+    .speech-bubble {
+      position: relative;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      font-size: 0.88rem;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+    }
+
+    .speech-bubble::after {
+      content: "";
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 0 8px 8px 8px;
+      border-style: solid;
+      border-color: transparent transparent #fff transparent;
+    }
+
+    .hero-title {
+      font-size: clamp(1.45rem, 4vw, 1.85rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 0 0 0.5rem;
+      line-height: 1.25;
+    }
+
+    .hero-sub {
+      margin: 0 0 1.25rem;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .feature-row {
+      display: grid;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+
+    @media (min-width: 640px) {
+      .feature-row {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .mini-card {
+      background: linear-gradient(135deg, #f7fbff, #fff7fb);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      padding: 0.85rem 1rem;
+      font-size: 0.88rem;
+    }
+
+    .mini-card strong {
+      display: block;
+      margin-bottom: 0.35rem;
+      color: var(--primary-dark);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.25rem;
+    }
+
+    button.btn {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 999px;
+      padding: 0.65rem 1.25rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: transform 0.12s, box-shadow 0.12s, background 0.12s;
+    }
+
+    button.btn:active {
+      transform: scale(0.98);
+    }
+
+    button.btn-primary {
+      background: linear-gradient(120deg, var(--primary), #7eb6ff);
+      color: #fff;
+      box-shadow: 0 8px 22px rgba(91, 141, 239, 0.35);
+    }
+
+    button.btn-primary:hover {
+      background: linear-gradient(120deg, var(--primary-dark), var(--primary));
+    }
+
+    button.btn-ghost {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    button.btn-ghost:hover {
+      background: #f3f8ff;
+    }
+
+    button.btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #3a4a63;
+    }
+
+    label.field span.hint {
+      font-weight: 400;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    input[type="text"],
+    input[type="url"],
+    textarea {
+      font-family: inherit;
+      font-size: 0.95rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fbfdff;
+    }
+
+    textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    .upload-zone {
+      border: 2px dashed #b8d0f0;
+      border-radius: var(--radius-sm);
+      padding: 1.25rem;
+      text-align: center;
+      background: #f7fbff;
+    }
+
+    .upload-zone input[type="file"] {
+      margin-top: 0.75rem;
+    }
+
+    .pill-info {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      background: #eef7ff;
+      color: var(--primary-dark);
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      margin-top: 0.5rem;
+    }
+
+    .question-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: #e6eef8;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+
+    .progress-bar > span {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--primary));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .option-btn {
+      text-align: left;
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .option-btn:hover {
+      border-color: var(--primary);
+      background: #f5f9ff;
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: rgba(91, 141, 239, 0.1);
+      font-weight: 600;
+    }
+
+    .loading-list {
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0 0;
+    }
+
+    .loading-list li {
+      padding: 0.45rem 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+      border-bottom: 1px dashed #e2eaf5;
+    }
+
+    .loading-list li.active {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .results-section {
+      margin-bottom: 1.5rem;
+    }
+
+    .results-section h3 {
+      margin: 0 0 0.65rem;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.15rem 0.45rem;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: #1a5c4d;
+    }
+
+    .score-grid {
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    @media (min-width: 560px) {
+      .score-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .score-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.75rem;
+      background: #fcfdff;
+      font-size: 0.88rem;
+    }
+
+    .score-item strong {
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .weak-list {
+      margin: 0.75rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .weak-list li {
+      border: 1px solid #fde2e7;
+      background: #fff8fa;
+      border-radius: var(--radius-sm);
+      padding: 0.75rem;
+      margin-bottom: 0.5rem;
+      font-size: 0.88rem;
+    }
+
+    .program-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 1rem;
+      margin-bottom: 0.65rem;
+      background: linear-gradient(120deg, #fff, #f7fbff);
+    }
+
+    .program-card .prio {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 0.35rem;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .report-box {
+      background: #f9fafc;
+      border: 1px solid #e5e9f0;
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      font-size: 0.9rem;
+      white-space: pre-wrap;
+    }
+
+    .security-note {
+      margin-top: 1.5rem;
+      padding: 0.85rem 1rem;
+      font-size: 0.8rem;
+      color: #5a6578;
+      background: #fff9ed;
+      border: 1px solid #ffe0b2;
+      border-radius: var(--radius-sm);
+    }
+
+    footer.app-foot {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2rem;
+    }
+
+    /* ?�딩 ?�어�?*/
+    .landing-hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+      padding: 1.5rem 1.35rem 1.25rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #eef6ff 0%, #f3f0ff 45%, #fff9f0 100%);
+      border: 1px solid var(--border);
+    }
+
+    .landing-hero::before {
+      content: "";
+      position: absolute;
+      top: -40%;
+      right: -15%;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(125, 211, 192, 0.35) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .landing-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.85rem;
+    }
+
+    .landing-pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      color: var(--primary-dark);
+    }
+
+    /* ?��? ?�외?�장 ?�정 (?�문 진행) */
+    .pixel-journey {
+      margin-bottom: 1.1rem;
+      border-radius: var(--radius-sm);
+      border: 3px solid #2c3d50;
+      overflow: hidden;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      box-shadow: 4px 4px 0 #2c3d50;
+    }
+
+    .pixel-journey-sky {
+      position: relative;
+      height: 100px;
+      background: linear-gradient(180deg, #6ecfff 0%, #b8e8ff 55%, #dff4ff 100%);
+    }
+
+    .pixel-cloud {
+      position: absolute;
+      width: 28px;
+      height: 12px;
+      background: #fff;
+      border-radius: 2px;
+      box-shadow: 8px 0 0 #fff, 16px -4px 0 #fff, 24px 0 0 #fff;
+      opacity: 0.9;
+    }
+
+    .pixel-cloud.c1 { top: 18px; left: 12%; }
+    .pixel-cloud.c2 { top: 32px; left: 55%; transform: scale(0.85); }
+    .pixel-cloud.c3 { top: 14px; left: 78%; transform: scale(0.7); }
+
+    .pixel-ground {
+      position: relative;
+      height: 56px;
+      background: repeating-linear-gradient(
+        90deg,
+        #5cb85c 0px,
+        #5cb85c 16px,
+        #4da84d 16px,
+        #4da84d 32px
+      );
+      border-top: 4px solid #3d8b3d;
+    }
+
+    .pixel-path {
+      position: absolute;
+      left: 8%;
+      right: 18%;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 8px;
+      background: repeating-linear-gradient(90deg, #e8d4a8 0 8px, #d4bc88 8px 16px);
+      border: 2px solid #a08050;
+      border-radius: 2px;
+    }
+
+    .pixel-goal {
+      position: absolute;
+      right: 4%;
+      top: -42px;
+      text-align: center;
+      z-index: 2;
+    }
+
+    .pixel-goal-flag {
+      width: 8px;
+      height: 32px;
+      background: #8b4513;
+      margin: 0 auto 2px;
+    }
+
+    .pixel-goal-flag::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 8px;
+      width: 22px;
+      height: 14px;
+      background: #ff4757;
+      box-shadow: 0 2px 0 #c0392b;
+    }
+
+    .pixel-goal-globe {
+      width: 28px;
+      height: 28px;
+      margin: 0 auto;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #4ecdc4, #2d9c83);
+      border: 3px solid #1a5c4d;
+      box-shadow: inset -4px -4px 0 rgba(0, 0, 0, 0.15);
+    }
+
+    .pixel-goal-label {
+      font-size: 0.62rem;
+      font-weight: 800;
+      color: #1a3a5c;
+      margin-top: 2px;
+      letter-spacing: -0.02em;
+      text-shadow: 1px 1px 0 #fff;
+    }
+
+    .pixel-traveler {
+      position: absolute;
+      top: -36px;
+      left: 8%;
+      width: 32px;
+      height: 32px;
+      transition: left 0.45s cubic-bezier(0.34, 1.2, 0.64, 1);
+      z-index: 3;
+      filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.2));
+    }
+
+    .pixel-traveler img {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+      image-rendering: pixelated;
+    }
+
+    .pixel-traveler-sprite {
+      display: none;
+      width: 32px;
+      height: 32px;
+      font-size: 28px;
+      line-height: 32px;
+      text-align: center;
+    }
+
+    .pixel-traveler.is-fallback .pixel-traveler-sprite {
+      display: block;
+    }
+
+    .pixel-traveler.is-fallback img {
+      display: none;
+    }
+
+    .pixel-journey-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.45rem 0.65rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #2c3d50;
+      color: #b8f0e3;
+    }
+
+    .pixel-journey-caption strong {
+      color: #fff;
+    }
+
+    .csv-hint-box {
+      margin-top: 0.85rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-sm);
+      background: #f0f7ff;
+      border: 1px dashed #9bb8e8;
+      font-size: 0.85rem;
+    }
+
+    .csv-hint-box a {
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+  </style>
+  <link rel="stylesheet" href="/css/survey-game.css" />
+  <link rel="stylesheet" href="/css/app-theme.css" />
+  <link rel="stylesheet" href="/css/pixel-adventure.css" />
+  <link rel="stylesheet" href="/css/game-console.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="/js/survey/character-stages.js"></script>
+  <script src="/js/survey/build-report-input.js"></script>
+  <script src="/js/survey/survey-game.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="brand">
+      <div class="brand-logos brand-logo-slot" data-asset-fallback>
+        <img class="logo-cci" id="cciLogo" src="/assets/hscci.png" alt="화성상공회의소" onerror="this.closest('[data-asset-fallback]')?.classList.add('is-fallback')" />
+        <span class="asset-fallback brand-logo-fallback" aria-hidden="true">화성상공회의소</span>
+      </div>
+      <div class="brand-title">
+        <span class="brand-badge" id="brandBadge">코리요와 함께하는 수출 준비 픽셀 모험</span>
+        <h1 id="brandTitle">화성상공회의소 사전 기업 분석</h1>
+      </div>
+      <div class="brand-koriyo-slot" data-asset-fallback>
+        <img class="logo-partner koriyo-mascot" id="headerKoriyoThumb" src="/characters/koriyo.png?v=3" alt="코리요" width="48" height="48" onerror="this.closest('[data-asset-fallback]')?.classList.add('is-fallback')" />
+        <span class="asset-fallback brand-koriyo-fallback" aria-hidden="true"></span>
+      </div>
+    </header>
+
+    <nav class="progress-track" aria-label="진행 단계">
+      <div class="progress-steps" id="progressSteps"></div>
+    </nav>
+
+    <div class="layout-grid with-guide">
+      <main id="mainSteps"></main>
+
+      <aside class="koriyo-panel" id="koriyoGuide" aria-label="코리요 안내" hidden>
+        <div class="card koriyo-figure koriyo-guide koriyo-guide--md koriyo-guide-panel">
+          <div class="koriyo-guide-avatar koriyo-img-wrap" id="koriyoImgWrap" data-asset-fallback>
+            <img class="koriyo-mascot koriyo-guide-img" id="koriyoImg" src="/characters/koriyo.png?v=3" alt="코리요" width="56" height="56" onerror="this.closest('[data-asset-fallback]')?.classList.add('is-fallback')" />
+            <span class="koriyo-guide-fallback koriyo-emoji-fallback asset-fallback" id="koriyoEmoji" aria-hidden="true"></span>
+          </div>
+          <div class="speech-bubble koriyo-guide-bubble" id="koriyoSpeech">안녕하세요! 저는 코리요예요.</div>
+        </div>
+      </aside>
+    </div>
+
+        <footer class="app-foot">
+      Vercel 배포 시 /api 서버리스 분석 · UN Comtrade 연동 · 오류 시 mock 폴백.
+    </footer>
+  </div>
+
+  <script>
+    /**
+     * ???�태 (localStorage 직렬?�용 ?�순 객체)
+     * @typedef {Object} AppState
+     * @property {string} step
+     * @property {CompanyForm} company
+     * @property {GovernmentProgram[]} programDatabase
+     * @property {SurveyAnswers} answers
+     * @property {CompanyAnalysis | null} companyAnalysis
+     * @property {TradeAnalysis | null} tradeAnalysis
+     * @property {DiagnosisResult | null} diagnosis
+     * @property {ProgramRecommendation[]} recommendations
+     * @property {string} reportDraft
+     * @property {number} questionIndex
+     */
+
+    /** @typedef {Object} CompanyForm */
+    /** @typedef {Object} GovernmentProgram */
+    /** @typedef {Object} SurveyAnswers */
+    /** @typedef {Object} CompanyAnalysis */
+    /** @typedef {Object} TradeAnalysis */
+    /** @typedef {Object} DiagnosisResult */
+    /** @typedef {Object} ProgramRecommendation */
+    /** @typedef {Object} WeaknessItem */
+
+    const STORAGE_KEY = "koriyo-export-readiness-mvp";
+    /** 무역 분석 API 스키마 변경 시 숫자를 올려 저장된 예전 결과를 무효화 */
+    const TRADE_ANALYSIS_VERSION = 2;
+
+    
+            const APP_BRAND = {
+      siteTitle: "화성상공회의소 사전 기업 분석",
+      siteBadge: "코리요와 함께하는 수출 준비 픽셀 모험",
+      koriyoImage: "/characters/koriyo.png?v=3",
+      /** 양복 코리요 추가 시 결과 clear scene에서 자동 사용 (없으면 koriyoImage로 fallback) */
+      koriyoSuitImage: "/characters/koriyo-suit.png",
+      cciLogo: "/assets/hscci.png",
+      programsCsvPath: "/data/government-programs.csv",
+    };
+
+    
+    const PROGRESS_NAV = [
+      { index: 0, step: "company", needsResults: false },
+      { index: 1, step: "materials", needsResults: false },
+      { index: 2, step: "questions", needsResults: false },
+      { index: 3, step: "questions", needsResults: false },
+      { index: 4, step: "results", needsResults: true, scrollId: "section-gov" },
+      { index: 5, step: "results", needsResults: true, scrollId: "section-report" },
+    ];
+
+    const MATERIAL_ACCEPT =
+      ".pdf,.png,.jpg,.jpeg,.gif,.webp,.doc,.docx,.ppt,.pptx,.txt,.hwp,application/pdf,image/*";
+
+    const COMTRADE_UI_DISCLAIMER =
+      "본 분석은 UN Comtrade HS Code 6자리·대한민국 수출(X)→희망 진출국 통계만을 사용합니다. 현지 조사와 함께 해석하세요.";
+
+    const FALLBACK_USER_MESSAGE =
+      "실데이터를 불러오지 못해 예시 분석으로 표시합니다.";
+
+    const PROGRESS_META = [
+      { id: "info", emoji: "🏠", label: "기업정보" },
+      { id: "product", emoji: "📦", label: "제품자료" },
+      { id: "trade", emoji: "🌏", label: "무역동향" },
+      { id: "gap", emoji: "🧭", label: "부족역량" },
+      { id: "gov", emoji: "🏛️", label: "정부지원" },
+      { id: "report", emoji: "📄", label: "보고서" },
+    ];
+
+    const KORIYO_MESSAGES = {
+      landing: "안녕하세요! 저는 코리요예요. 우리 회사의 수출 준비 여정을 같이 점검해볼게요.",
+      company: "회사와 제품 정보를 알려주시면, 수출 준비 상태를 함께 점검할게요!",
+      materials: "브로셔나 회사 소개 자료가 있으면 올려주세요. 분석에 도움이 돼요.",
+      questions: "지도 위에서 한 걸음씩! 편하게 답해주시면 다음 구역으로 이동해요.",
+      loading: "지금 입력하신 내용을 바탕으로 수출 준비 진단을 만들고 있어요…",
+      results: "해외시장 GOAL에 도착했어요! 최종 스탯과 퀘스트를 확인해보세요.",
+    };
+
+    /** 기업정보 step-by-step (질문 id·API·localStorage company 필드 유지) */
+    const COMPANY_SUB_STEPS = [
+      {
+        title: "기업명",
+        koriyo: "안녕! 먼저 회사 이름을 알려줄 수 있을까?",
+        fields: [
+          { key: "name", label: "기업명", type: "text", placeholder: "예: ㈜화성테크", hint: "", autocomplete: "organization" },
+        ],
+      },
+      {
+        title: "홈페이지",
+        koriyo: "홈페이지 주소가 있으면 제품·회사 정보 파악에 도움이 돼!",
+        fields: [
+          { key: "homepageUrl", label: "홈페이지 URL", type: "url", placeholder: "https://", hint: "없으면 비워두고 다음으로 넘어가도 돼요" },
+        ],
+      },
+      {
+        title: "제품 정보",
+        koriyo: "어떤 제품으로 수출을 준비 중인지 알려줘!",
+        fields: [
+          { key: "mainProduct", label: "주력 제품명", type: "text", placeholder: "제품명을 입력하세요", hint: "" },
+          { key: "hsCode", label: "HS Code (6자리)", type: "text", placeholder: "330499", hint: "UN Comtrade 조회용 6자리 (수출국=대한민국 고정)", inputmode: "numeric" },
+        ],
+      },
+      {
+        title: "희망 진출국",
+        koriyo: "어느 나라 시장을 먼저 보고 싶어?",
+        fields: [
+          { key: "targetCountry", label: "희망 진출국", type: "text", placeholder: "예: 미국, Vietnam", hint: "한글·영문 국가명" },
+        ],
+      },
+      {
+        title: "제품 설명",
+        koriyo: "제품의 특징을 짧게 적어주면 분석이 더 정확해져!",
+        fields: [
+          { key: "productDescription", label: "제품 설명", type: "textarea", placeholder: "차별점·규격·사용처", hint: "2~3문장이면 충분해요" },
+          { key: "brochureUrl", label: "브로셔 링크 (선택)", type: "url", placeholder: "PDF·소개 페이지 URL", hint: "있으면 입력", optional: true },
+        ],
+      },
+    ];
+
+    
+    const mockGovernmentPrograms = [
+      {
+        programName: "해외 디지털 마케팅 지원",
+        agency: "OO진흥원",
+        target: "중소기업",
+        supportArea: "온라인 마케팅, 홍보·콘텐츠 제작",
+        description: "글로벌 플랫폼 광고 및 랜딩페이지 구축 컨설팅을 지원합니다.",
+        eligibility: "수출 실적 또는 수출 준비 중인 기업",
+        applicationPeriod: "연중 수시",
+        url: "https://example.com/program-a",
+        keywords: "마케팅, 홍보, 디자인, 영상, 콘텐츠",
+      },
+      {
+        programName: "해외 인증·규격 취득 지원",
+        agency: "OO공단",
+        target: "제조 중소기업",
+        supportArea: "CE, FDA, ISO 등 인증·시험 비용",
+        description: "목표국 규격에 맞는 시험·인증 비용을 일부 지원합니다.",
+        eligibility: "해외 인증 취득 계획이 있는 기업",
+        applicationPeriod: "분기별 공고",
+        url: "https://example.com/program-b",
+        keywords: "인증, 시험, 규격, CE, FDA, ISO, 특허, 지식재산",
+      },
+      {
+        programName: "글로벌 바이어 매칭·전시 지원",
+        agency: "OO센터",
+        target: "수출기업",
+        supportArea: "전시회, 상담회, 무역상담회, 해외영업",
+        description: "해외 전시회 참가 및 바이어 1:1 상담 기회를 제공합니다.",
+        eligibility: "수출 의지가 있는 기업",
+        applicationPeriod: "행사별 상이",
+        url: "https://example.com/program-c",
+        keywords: "바이어, 전시회, 상담회, 무역상담회, 해외영업",
+      },
+      {
+        programName: "수출 실무 역량 강화 교육",
+        agency: "OO협회",
+        target: "신규·초보 수출기업",
+        supportArea: "통번역, 계약, 물류, 교육, 컨설팅",
+        description: "수출 계약·물류 실무 교육과 1:1 컨설팅을 제공합니다.",
+        eligibility: "수출 담당자가 없는 기업 우선",
+        applicationPeriod: "월별 모집",
+        url: "https://example.com/program-d",
+        keywords: "통번역, 계약, 물류, 교육, 컨설팅",
+      },
+      {
+        programName: "ESG·탄소 규제 대응 컨설팅",
+        agency: "OO재단",
+        target: "공급망 ESG 요구 대응 기업",
+        supportArea: "ESG, 탄소, 환경규제, 공급망, 규제대응",
+        description: "주요 수입국 환경·공급망 규제 대응 로드맵을 수립합니다.",
+        eligibility: "해외 바이어 ESG 자료 요청 경험 기업",
+        applicationPeriod: "상반기·하반기",
+        url: "https://example.com/program-e",
+        keywords: "ESG, 탄소, 환경규제, 공급망, 규제대응",
+      },
+      {
+        programName: "해외 시장조사·진출전략 지원",
+        agency: "OO원",
+        target: "신규 진출 기업",
+        supportArea: "시장조사, 해외시장, 타깃국가, 진출전략",
+        description: "목표국 시장규모·경쟁사 조사 및 진출 전략 보고서를 지원합니다.",
+        eligibility: "목표국 미정 또는 정보 부족 기업",
+        applicationPeriod: "연 2회 공고",
+        url: "https://example.com/program-f",
+        keywords: "시장조사, 해외시장, 타깃국가, 진출전략",
+      },
+    ];
+
+    const QUESTIONS = [
+      {
+        id: "q1",
+        section: "수출 실적·경험",
+        text: "작년도 수출액 구간은 어떻게 되나요?",
+        type: "single",
+        options: ["수출 없음", "1천 달러 미만", "1만~10만 달러", "10만~100만 달러", "100만 달러 이상"],
+      },
+      {
+        id: "q2",
+        section: "수출 실적·경험",
+        text: "현재 수출 경험은 어느 정도인가요?",
+        type: "single",
+        options: ["없음", "준비 중", "간접수출 경험", "직접수출 경험", "지속 수출 중"],
+      },
+      {
+        id: "q3",
+        section: "마케팅·인증 자료",
+        text: "해외 바이어에게 제공할 영문 또는 현지어 카탈로그가 있나요?",
+        type: "single",
+        options: ["없음", "일부 있음", "충분함", "잘 모르겠음"],
+      },
+      {
+        id: "q4",
+        section: "마케팅·인증 자료",
+        text: "해외 인증, 시험성적서, 특허 등 신뢰자료를 보유하고 있나요?",
+        type: "single",
+        options: ["없음", "준비 중", "일부 보유", "충분히 보유"],
+      },
+      {
+        id: "q5",
+        section: "바이어·인력",
+        text: "해외 바이어 발굴 채널이 있나요?",
+        type: "single",
+        options: ["없음", "전시회 경험만 있음", "B2B 플랫폼 사용", "지속 거래처 있음"],
+      },
+      {
+        id: "q6",
+        section: "바이어·인력",
+        text: "수출 담당 인력이나 현지화 대응 역량이 있나요?",
+        type: "single",
+        options: ["없음", "내부 가능", "담당자 있음", "담당팀 있음"],
+      },
+      {
+        id: "q7",
+        section: "규제·시장 정보",
+        text: "목표국 관련 인증, 규제 정보를 확인한 적이 있나요?",
+        type: "single",
+        options: ["없음", "일부 확인", "전문가 검토 완료", "잘 모르겠음"],
+      },
+      {
+        id: "q8",
+        section: "규제·시장 정보",
+        text: "해외 온라인 마케팅이나 글로벌 플랫폼을 이용하고 있나요?",
+        type: "single",
+        options: ["없음", "준비 중", "일부 이용", "적극 이용"],
+      },
+      {
+        id: "q9",
+        section: "역량·지원 희망",
+        text: "수출 과정에서 가장 어려운 부분은 무엇인가요? (복수 선택 가능)",
+        type: "multi",
+        options: [
+          "해외시장 정보",
+          "바이어 발굴",
+          "인증·규제",
+          "현지화 자료",
+          "온라인 마케팅",
+          "계약·물류",
+          "물류비",
+          "결제",
+          "ESG 대응",
+        ],
+      },
+      {
+        id: "q10",
+        section: "역량·지원 희망",
+        text: "정부지원 프로그램으로 가장 보완하고 싶은 영역은 무엇인가요? (복수 선택 가능)",
+        type: "multi",
+        options: [
+          "시장조사",
+          "인증취득",
+          "홍보자료 제작",
+          "바이어 매칭",
+          "전시회 참가",
+          "온라인 수출",
+          "수출컨설팅",
+          "지식재산",
+          "물류·통관",
+          "ESG",
+        ],
+      },
+    ];
+
+        /** CSV 컬럼 별칭 ???��? ?��? ??(government-programs.csv) */
+    const CSV_COLUMN_ALIASES = {
+      programId: ["program_id", "programid", "id"],
+      programName: ["programname", "program_name", "name", "title", "프로그램명", "사업명"],
+      programGroup: ["program_group", "programgroup", "group"],
+      agency: ["operating_agency", "operatingagency", "agency", "org", "organization", "시행기관", "주관기관", "운영기관"],
+      target: ["eligible_target", "eligibletarget", "target", "대상", "지원대상"],
+      supportArea: ["main_support", "mainsupport", "supportarea", "support_area", "area", "지원분야", "분야"],
+      mainSupport: ["main_support", "mainsupport"],
+      description: ["description", "desc", "notes", "내용", "사업개요", "비고"],
+      eligibility: ["eligibility", "eligible", "export_stage_criteria", "자격", "지원자격"],
+      applicationPeriod: ["applicationperiod", "application_period", "period", "신청기간", "모집기간"],
+      url: ["application_site", "applicationsite", "url", "link", "신청사이트", "신청링크"],
+      keywords: ["matching_keywords", "matchingkeywords", "keywords", "keyword", "tags", "키워드"],
+      suitableCompanyProfile: ["suitable_company_profile", "suitablecompanyprofile"],
+      financialSupport: ["financial_support", "financialsupport"],
+      subsidyRate: ["subsidy_rate", "subsidyrate"],
+      contact: ["contact", "문의", "연락처"],
+      officialSearchQuery: ["official_search_query", "officialsearchquery"],
+      officialUrl: ["official_url", "officialurl"],
+      onlineUpdateRequired: ["online_update_required", "onlineupdaterequired"],
+      latestInfoSummary: ["latest_info_summary", "latestinfosummary"],
+      lastCheckedAt: ["last_checked_at", "lastcheckedat"],
+    };
+
+    /** @type {AppState} */
+    let appState = createInitialState();
+
+    function createInitialState() {
+      return {
+        step: "landing",
+        company: {
+          name: "",
+          homepageUrl: "",
+          mainProduct: "",
+          hsCode: "",
+          targetCountry: "",
+          brochureUrl: "",
+          productDescription: "",
+          industry: "",
+          productMaterialOrIngredients: "",
+          productUseCase: "",
+          currentSalesChannel: "",
+          productionCapacity: "",
+          additionalNotes: "",
+        },
+        programDatabase: [],
+        programsCsvSource: "",
+        materials: { files: [], extractedText: "" },
+        furthestProgressIndex: -1,
+        companySubStep: 0,
+        answers: {},
+        companyAnalysis: null,
+        tradeAnalysis: null,
+        diagnosis: null,
+        recommendations: [],
+        matchedPrograms: [],
+        reportDraft: "",
+        questionIndex: 0,
+        surveyComplete: false,
+        reportInput: null,
+      };
+    }
+
+    
+    function countSurveyAnswersFilled(answers, questions) {
+      return questions.filter((item) => {
+        const a = answers[item.id];
+        if (item.type === "multi") return Array.isArray(a) && a.length > 0;
+        return a !== null && a !== undefined && String(a).trim() !== "";
+      }).length;
+    }
+
+    function getFormData() {
+      return {
+        name: appState.company.name.trim(),
+        homepageUrl: appState.company.homepageUrl.trim(),
+        mainProduct: appState.company.mainProduct.trim(),
+        hsCode: appState.company.hsCode.trim(),
+        targetCountry: appState.company.targetCountry.trim(),
+        brochureUrl: appState.company.brochureUrl.trim(),
+        productDescription: appState.company.productDescription.trim(),
+      };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn("localStorage ?�???�패", e);
+      }
+    }
+
+    function isStaleTradeAnalysis(tr) {
+      if (!tr || typeof tr !== "object") return false;
+      const blob =
+        String(tr.globalImportTrend || "") +
+        String(tr.targetImportSummary || "") +
+        String(tr.opportunitiesForKoreanFirms || "") +
+        String(
+          tr.targetCountryAnalysis && tr.targetCountryAnalysis.summary
+            ? tr.targetCountryAnalysis.summary
+            : ""
+        );
+      return (
+        blob.includes("주요 10개국") ||
+        blob.includes("수입 M) 기준") ||
+        blob.includes("targetCountryAnalysis 필드를 참고")
+      );
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        const tradeStale =
+          parsed.tradeAnalysisVersion !== TRADE_ANALYSIS_VERSION ||
+          isStaleTradeAnalysis(parsed.tradeAnalysis);
+        if (tradeStale) {
+          parsed.tradeAnalysis = null;
+          parsed.companyAnalysis = null;
+          parsed.diagnosis = null;
+          parsed.recommendations = [];
+          parsed.reportDraft = "";
+        }
+        appState = {
+          ...createInitialState(),
+          ...parsed,
+          company: { ...createInitialState().company, ...parsed.company },
+          materials: parsed.materials || { files: [], extractedText: "" },
+          answers: parsed.answers || {},
+          companySubStep:
+            typeof parsed.companySubStep === "number" && parsed.companySubStep >= 0
+              ? Math.min(parsed.companySubStep, COMPANY_SUB_STEPS.length - 1)
+              : 0,
+          tradeAnalysisVersion: TRADE_ANALYSIS_VERSION,
+        };
+      } catch (e) {
+        console.warn("localStorage 불러?�기 ?�패", e);
+      }
+    }
+
+    /**
+     * RFC-style 간이 CSV ?�서 (?�옴???�드·?�표 ?�함 �?처리)
+     * @param {string} text
+     * @returns {string[][]}
+     */
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let cell = "";
+      let i = 0;
+      let inQuotes = false;
+      while (i < text.length) {
+        const ch = text[i];
+        if (inQuotes) {
+          if (ch === '"') {
+            const next = text[i + 1];
+            if (next === '"') {
+              cell += '"';
+              i += 2;
+              continue;
+            }
+            inQuotes = false;
+            i += 1;
+            continue;
+          }
+          cell += ch;
+          i += 1;
+          continue;
+        }
+        if (ch === '"') {
+          inQuotes = true;
+          i += 1;
+          continue;
+        }
+        if (ch === ",") {
+          row.push(cell);
+          cell = "";
+          i += 1;
+          continue;
+        }
+        if (ch === "\r") {
+          i += 1;
+          continue;
+        }
+        if (ch === "\n") {
+          row.push(cell);
+          rows.push(row);
+          row = [];
+          cell = "";
+          i += 1;
+          continue;
+        }
+        cell += ch;
+        i += 1;
+      }
+      row.push(cell);
+      if (row.length > 1 || (row.length === 1 && row[0] !== "")) {
+        rows.push(row);
+      }
+      return rows;
+    }
+
+    /**
+     * ?�더 ?�을 ?��? ?�에 매핑
+     * @param {string[]} headerCells
+     * @returns {Record<string, number>}
+     */
+    function mapHeaderToIndexes(headerCells) {
+      const normalized = headerCells.map((h) =>
+        String(h)
+          .trim()
+          .replace(/^\ufeff/, "")
+          .toLowerCase()
+          .replace(/\s+/g, "")
+      );
+      /** @type {Record<string, number>} */
+      const indexByKey = {};
+      Object.keys(CSV_COLUMN_ALIASES).forEach((canonical) => {
+        const aliases = CSV_COLUMN_ALIASES[canonical];
+        const idx = normalized.findIndex((h) => aliases.includes(h));
+        if (idx >= 0) indexByKey[canonical] = idx;
+      });
+      return indexByKey;
+    }
+
+    /**
+     * 2차원 배열→GovernmentProgram 객체 배열�?변??
+     * @param {string[][]} rows
+     * @returns {GovernmentProgram[]}
+     */
+    function rowsToPrograms(rows) {
+      if (!rows.length) return [];
+      const headerMap = mapHeaderToIndexes(rows[0]);
+      const programs = [];
+      for (let r = 1; r < rows.length; r += 1) {
+        const line = rows[r];
+        if (!line.some((c) => String(c).trim())) continue;
+        /** @type {GovernmentProgram} */
+        const obj = {};
+        Object.keys(CSV_COLUMN_ALIASES).forEach((key) => {
+          const idx = headerMap[key];
+          obj[key] = idx === undefined ? "" : String(line[idx] ?? "").trim();
+        });
+        programs.push(obj);
+      }
+      return programs;
+    }
+
+    /**
+     * MVP용 기업 분석 mock
+     * @param {CompanyForm} companyData
+     * @returns {CompanyAnalysis}
+     */
+    function mockAnalyzeCompany(companyData) {
+      const industryGuess =
+        companyData.mainProduct.length > 0
+          ? `${companyData.mainProduct} 관련 제조·유통 복합(추정)`
+          : "제조·기술서비스 복합(추정)";
+      return {
+        companyName: companyData.name || "미입력 기업",
+        mainProduct: companyData.mainProduct || "미입력 제품",
+        estimatedIndustry: industryGuess,
+        homepageFindings: companyData.homepageUrl
+          ? `홈페이지 URL(${companyData.homepageUrl}) 기준으로 이후 서버에서 메타·메뉴·연락처·수출 페이지 존재 여부를 자동 요약할 예정입니다.`
+          : "홈페이지 URL이 없어 자동 분석 범위가 제한됩니다.",
+        differentiationSummary: companyData.productDescription
+          ? `제품 설명 키워드를 바탕으로 차별 포인트를 요약할 예정입니다. (입력 요약 길이: ${companyData.productDescription.length}자)`
+          : "제품 설명이 짧아 차별점 요약 신뢰도가 낮을 수 있습니다.",
+        materialLevel: companyData.brochureUrl ? "중간 (브로셔·자료 링크 존재)" : "낮음 (자료 링크 미제공)",
+        globalMarketingAssetLevel: companyData.brochureUrl ? "중간 추정" : "낮음 추정",
+      };
+    }
+
+    /**
+     * MVP용 무역    /**
+     * MVP??무역 ?�향 mock
+     * @param {string} hscode
+     * @param {string} targetCountry
+     * @returns {TradeAnalysis}
+     */
+    function mockTradeAnalysis(hscode, targetCountry, errorMessage) {
+      const code = hscode || "미입력";
+      const errNote = errorMessage ? ` ${errorMessage}` : "";
+      const failSummary =
+        "실데이터를 불러오지 못해 예시 분석으로 표시합니다." +
+        errNote;
+      return {
+        hsCode: code,
+        comtradeLive: false,
+        comtradeError: errorMessage || "UN Comtrade API를 사용하지 못했습니다.",
+        globalImportTrend: failSummary,
+        targetImportSummary: failSummary,
+        topImporters: [],
+        growthMarkets: [],
+        opportunitiesForKoreanFirms: failSummary,
+        regulatoryNotes:
+          "Comtrade 조회 실패 시 수치·차트를 표시하지 않습니다. 근거는 UN Comtrade API 성공 응답만 사용합니다.",
+        dataDisclaimer: COMTRADE_UI_DISCLAIMER,
+        importSeries: [],
+        globalImportSeries: [],
+        globalSeriesLabel: "",
+        chartLabel: "",
+        targetCountryAnalysis: {
+          input: targetCountry,
+          matched: false,
+          matchType: "unknown",
+          label: "",
+          reporterCode: "",
+          reporterCodes: [],
+          countries: [],
+          totalImportValue: 0,
+          recentImportValue: 0,
+          growthRate: 0,
+          summary: failSummary,
+          importSeries: [],
+          marketVerdict: "unknown",
+          marketVerdictLabel: "분석 불가",
+          marketFitReasons: ["HS Code(6자리)·희망 진출국을 확인한 뒤 UN Comtrade API 연동 상태를 점검해 주세요."],
+        },
+      };
+    }
+
+    /**
+     * OpenAI 분석    /**
+     * OpenAI 분석 API(JSON) ???�면??CompanyAnalysis ?�태�?변??
+     * @param {CompanyForm} companyData
+     * @param {Record<string, unknown>} j
+     * @returns {CompanyAnalysis}
+     */
+    function mapOpenAiResponseToCompanyAnalysis(companyData, j) {
+      const level = Math.min(5, Math.max(1, Math.round(Number(j.marketingMaterialLevel) || 3)));
+      const labels = ["", "매우 부족", "부족", "보통", "양호", "충분"];
+      const cert = Array.isArray(j.certificationSignals) ? j.certificationSignals.join(" · ") : "";
+      const miss = Array.isArray(j.missingMaterials) ? j.missingMaterials.join(", ") : "";
+      const ready = Array.isArray(j.exportReadinessSignals) ? j.exportReadinessSignals.join(" · ") : "";
+      const notes = Array.isArray(j.consultingNotes) ? j.consultingNotes.join(" ") : "";
+      const industry = typeof j.industry === "string" ? j.industry : "";
+      const productSummary = typeof j.productSummary === "string" ? j.productSummary : "";
+      const differentiation = typeof j.differentiation === "string" ? j.differentiation : "";
+      return {
+        companyName: companyData.name || "미입력 기업",
+        mainProduct: companyData.mainProduct || "미입???�품",
+        estimatedIndustry: industry || "미분류",
+        differentiationSummary: differentiation || "",
+        materialLevel: miss ? `보완 권고 자료: ${miss}` : cert ? `신뢰·인증 신호: ${cert}` : "자료 수준 검토 필요",
+        globalMarketingAssetLevel: `해외 마케팅 자료 수준: ${level}/5 (${labels[level] || "보통"})`,
+      };
+    }
+
+    /**
+     * UN Comtrade API ?�답 ??기존 TradeAnalysis ?�드??맞춤
+     * @param {Record<string, unknown>} body
+     * @param {string} hscode
+     * @param {string} targetCountry
+     * @returns {TradeAnalysis}
+     */
+    function mapComtradeApiToTradeAnalysis(body, hscode, targetCountry) {
+      const top = Array.isArray(body.topImportCountries) ? body.topImportCountries.map(String) : [];
+      const pot = Array.isArray(body.potentialMarkets) ? body.potentialMarkets.map(String) : [];
+      const opp = Array.isArray(body.opportunities) ? body.opportunities.map(String).join(" ") : "";
+      const risks = Array.isArray(body.risks) ? body.risks.map(String).join(" ") : "";
+      const period = typeof body.period === "string" ? body.period : "";
+      const src = typeof body.source === "string" ? body.source : "UN Comtrade";
+      /** @type {Record<string, unknown> | undefined} */
+      const tca = body.targetCountryAnalysis && typeof body.targetCountryAnalysis === "object"
+        ? /** @type {Record<string, unknown>} */ (body.targetCountryAnalysis)
+        : undefined;
+      const mapSeries = (/** @type {unknown} */ arr) =>
+        Array.isArray(arr)
+          ? arr.map((/** @type {Record<string, unknown>} */ p) => ({
+              year: String(p.year ?? ""),
+              value: Number(p.value) || 0,
+            }))
+          : [];
+
+      const targetSummary =
+        typeof body.targetImportSummary === "string" && body.targetImportSummary
+          ? body.targetImportSummary
+          : typeof body.globalImportTrend === "string"
+            ? body.globalImportTrend
+            : "";
+      const targetSeries = mapSeries(body.targetImportSeries);
+
+      const liveFlag =
+        body.comtradeLive === true || (body.comtradeLive !== false && src === "UN Comtrade");
+      return {
+        hsCode: typeof body.hscode === "string" && body.hscode ? body.hscode : hscode || "미입력",
+        comtradeLive: liveFlag,
+        comtradeError:
+          typeof body.comtradeError === "string" ? body.comtradeError : liveFlag ? "" : FALLBACK_USER_MESSAGE,
+        globalImportTrend: targetSummary,
+        targetImportSummary: targetSummary,
+        topImporters: top,
+        growthMarkets: pot,
+        opportunitiesForKoreanFirms: opp || targetSummary,
+        regulatoryNotes: risks || "규제·인증 이슈는 공식 규정과 대사관 자료를 병행 확인하세요.",
+        dataDisclaimer:
+          typeof body.disclaimer === "string" && body.disclaimer
+            ? body.disclaimer
+            : COMTRADE_UI_DISCLAIMER,
+        importSeries: targetSeries,
+        globalImportSeries: mapSeries(body.globalImportSeries),
+        globalSeriesLabel: typeof body.globalSeriesLabel === "string" ? body.globalSeriesLabel : "",
+        chartLabel: typeof body.chartLabel === "string" ? body.chartLabel : "",
+        targetCountryAnalysis: tca
+          ? {
+              input: String(tca.input ?? ""),
+              matched: Boolean(tca.matched),
+              matchType: String(tca.matchType ?? "unknown"),
+              label: String(tca.label ?? ""),
+              reporterCode: String(tca.reporterCode ?? ""),
+              reporterCodes: Array.isArray(tca.reporterCodes)
+                ? tca.reporterCodes.map((c) => String(c))
+                : [],
+              countries: Array.isArray(tca.countries) ? tca.countries : [],
+              totalImportValue: Number(tca.totalImportValue) || 0,
+              recentImportValue: Number(tca.recentImportValue) || 0,
+              growthRate: Number(tca.growthRate) || 0,
+              summary: String(tca.summary ?? ""),
+              note: typeof tca.note === "string" ? tca.note : "",
+              importSeries: Array.isArray(tca.importSeries)
+                ? tca.importSeries.map((/** @type {Record<string, unknown>} */ p) => ({
+                    year: String(p.year ?? ""),
+                    value: Number(p.value) || 0,
+                  }))
+                : [],
+              marketVerdict: String(tca.marketVerdict ?? "unknown"),
+              marketVerdictLabel: String(tca.marketVerdictLabel ?? "판단 불가"),
+              marketFitReasons: Array.isArray(tca.marketFitReasons)
+                ? tca.marketFitReasons.map((r) => String(r))
+                : [],
+              volatilityPct: Number(tca.volatilityPct) || 0,
+            }
+          : undefined,
+      };
+    }
+
+    /**
+     * ?�버 /api/match-programs ?�답 ??ProgramRecommendation[] 변??
+     * @param {Record<string, unknown>[]} recs
+     * @param {DiagnosisResult} diagnosis
+     * @returns {ProgramRecommendation[]}
+     */
+    function mapMatchApiToRecommendations(recs, diagnosis) {
+      const fallbackLabels = diagnosis.topWeaknesses.map((w) => w.label);
+      return recs.map((r, idx) => {
+        const mw = typeof r.matchedWeakness === "string" && r.matchedWeakness ? [r.matchedWeakness] : fallbackLabels;
+        return {
+          priority: Number(r.priority) || idx + 1,
+          programName: String(r.programName || ""),
+          agency: String(r.agency || "-"),
+          matchedWeaknesses: mw,
+          reason: String(r.reason || ""),
+          checklist: String(r.checkBeforeApply || ""),
+          applicationPeriod: String(r.applicationPeriod || ""),
+          url: String(r.url || "#"),
+          program: {},
+        };
+      });
+    }
+
+    /**
+     * Vercel /api/analyze-company ?�출, ?�패 ??mockAnalyzeCompany
+     * @param {CompanyForm} companyData
+     * @returns {Promise<CompanyAnalysis>}
+     */
+    async function callOpenAIForCompanyAnalysis(companyData) {
+      try {
+        const materialNote = (appState.materials.extractedText || "").trim();
+        const desc = [companyData.productDescription, materialNote ? `[?�로???�료 ?�약]\n${materialNote}` : ""]
+          .filter(Boolean)
+          .join("\n\n");
+        const res = await fetch("/api/analyze-company", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            companyName: companyData.name,
+            homepageUrl: companyData.homepageUrl,
+            mainProduct: companyData.mainProduct,
+            productDescription: desc,
+            brochureUrl: companyData.brochureUrl,
+          }),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        /** @type {Record<string, unknown>} */
+        const data = await res.json();
+        if ("error" in data && data.error) throw new Error(String(data.error));
+        return mapOpenAiResponseToCompanyAnalysis(companyData, data);
+      } catch (e) {
+        console.warn("[analyze-company mock ?�백]", e);
+        return mockAnalyzeCompany(companyData);
+      }
+    }
+
+    /**
+     * Vercel /api/comtrade ?�출, ?�패 ??mockTradeAnalysis (API ?�는 ?�버 ?�경변?�로�?관�?
+     * @param {string} hscode
+     * @param {string} targetCountry
+     * @returns {Promise<TradeAnalysis>}
+     */
+    async function fetchUNComtradeData(hscode, targetCountry) {
+      const digits = String(hscode || "").replace(/\D/g, "");
+      if (digits.length !== 6) {
+        return mockTradeAnalysis(hscode, targetCountry, "HS Code 6자리 숫자를 입력해 주세요.");
+      }
+      if (!String(targetCountry || "").trim()) {
+        return mockTradeAnalysis(hscode, targetCountry, "희망 진출국을 입력해 주세요.");
+      }
+      try {
+        const res = await fetch("/api/comtrade", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ hscode, targetCountry }),
+        });
+        /** @type {Record<string, unknown>} */
+        const data = await res.json();
+        const schemaVer = Number(data.schemaVersion) || 0;
+        if (schemaVer >= TRADE_ANALYSIS_VERSION && data.comtradeLive === false) {
+          const devDetail =
+            typeof data.comtradeErrorDetail === "string" ? data.comtradeErrorDetail : "";
+          console.warn("[comtrade fallback]", devDetail || data.fallbackReason || data.comtradeError);
+          return mapComtradeApiToTradeAnalysis(data, hscode, targetCountry);
+        }
+        if (!res.ok || ("error" in data && data.error)) {
+          const detail = data.detail ? String(data.detail) : "";
+          throw new Error(detail || String(data.error || `HTTP ${res.status}`));
+        }
+        if (schemaVer < TRADE_ANALYSIS_VERSION) {
+          throw new Error(
+            "Comtrade API가 예전 버전입니다. 터미널에서 npm run dev를 Ctrl+C로 끈 뒤 다시 실행해 주세요."
+          );
+        }
+        const mapped = mapComtradeApiToTradeAnalysis(data, hscode, targetCountry);
+        mapped.comtradeLive = data.comtradeLive === true;
+        mapped.comtradeSchemaVersion = schemaVer;
+        return mapped;
+      } catch (e) {
+        const msg = e instanceof Error ? e.message : String(e);
+        console.warn("[comtrade mock ?�백]", msg);
+        const hint =
+          msg.includes("Failed to fetch") || msg.includes("fetch")
+            ? " npm run dev로 http://localhost:3000 에서 열었는지 확인하세요."
+            : "";
+        return mockTradeAnalysis(hscode, targetCountry, msg + hint);
+      }
+    }
+
+    /**
+     * Vercel /api/match-programs ?�출, ?�패 ???�라?�언??규칙 매칭
+     * @param {DiagnosisResult} diagnosis
+     * @returns {Promise<ProgramRecommendation[]>}
+     */
+    async function fetchProgramRecommendations(diagnosis, companyAnalysis, tradeAnalysis) {
+      const programs = appState.programDatabase.length ? appState.programDatabase : mockGovernmentPrograms;
+      const companyData = getFormData();
+      try {
+        const res = await fetch("/api/match-programs", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            weaknesses: diagnosis.topWeaknesses,
+            programs,
+            companyProfile: {
+              companyName: companyData.name,
+              industry: companyAnalysis.estimatedIndustry || "",
+              mainProduct: companyData.mainProduct,
+              productDescription: `${companyData.productDescription}\n${appState.materials.extractedText || ""}`.trim(),
+              targetCountry: companyData.targetCountry,
+              hscode: companyData.hsCode,
+            },
+            diagnosis: {
+              scores: diagnosis.scores,
+              weaknesses: diagnosis.topWeaknesses,
+            },
+            marketAnalysis: {
+              targetCountryAnalysis: tradeAnalysis.targetCountryAnalysis,
+              topImportCountries: tradeAnalysis.topImporters,
+              potentialMarkets: tradeAnalysis.growthMarkets,
+            },
+          }),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        /** @type {{ recommendations?: Record<string, unknown>[], matchedPrograms?: Record<string, unknown>[] }} */
+        const data = await res.json();
+        const recs = data.recommendations;
+        if (!Array.isArray(recs) || recs.length === 0) throw new Error("�?recommendations");
+        appState.matchedPrograms = Array.isArray(data.matchedPrograms) ? data.matchedPrograms : [];
+        return mapMatchApiToRecommendations(recs, diagnosis);
+      } catch (e) {
+        console.warn("[match-programs mock ?�백]", e);
+        return matchGovernmentPrograms(diagnosis.topWeaknesses, appState.programDatabase);
+      }
+    }
+
+    /**
+     * ?�문 ?��? + 기업 분석 기반 6�??�역 ?�수 �?부�?TOP3
+     * @param {SurveyAnswers} answers
+     * @param {CompanyAnalysis} companyAnalysis
+     * @returns {DiagnosisResult}
+     */
+    function calculateDiagnosis(answers, companyAnalysis) {
+      const score = (v, max) => Math.max(1, Math.min(5, Math.round((v / max) * 5)));
+
+      const q1 = answers.q1;
+      const q2 = answers.q2;
+      const q3 = answers.q3;
+      const q4 = answers.q4;
+      const q5 = answers.q5;
+      const q6 = answers.q6;
+      const q7 = answers.q7;
+      const q8 = answers.q8;
+      const q9 = Array.isArray(answers.q9) ? answers.q9 : [];
+      const q10 = Array.isArray(answers.q10) ? answers.q10 : [];
+
+      let productDiff = 3;
+      if (q2 === "지속 수출 중" || q2 === "직접수출 경험") productDiff += 1;
+      if (q1 === "100만 달러 이상" || q1 === "10만~100만 달러") productDiff += 1;
+      if (q1 === "수출 없음") productDiff -= 1;
+      productDiff = score(productDiff + (companyAnalysis.productDescriptionRich ? 1 : 0), 5);
+
+      let marketing = 3;
+      const mMap = { 없음: 1, "일부 있음": 3, 충분함: 5, "잘 모르겠음": 2 };
+      marketing = mMap[q3] || marketing;
+      const oMap = { 없음: 1, "준비 중": 2, "일부 이용": 3, "적극 이용": 5 };
+      marketing = score((marketing + (oMap[q8] || 3)) / 2, 5);
+
+      let cert = 3;
+      const cMap = { 없음: 1, "준비 중": 2, "일부 보유": 4, "충분히 보유": 5 };
+      cert = cMap[q4] || cert;
+
+      let buyer = 3;
+      const bMap = { 없음: 1, "전시회 경험만 있음": 2, "B2B 플랫폼 사용": 4, "지속 거래처 있음": 5 };
+      buyer = bMap[q5] || buyer;
+
+      let ops = 3;
+      const opsMap = { 없음: 1, "내부 가능": 3, "담당자 있음": 4, "담당팀 있음": 5 };
+      ops = opsMap[q6] || ops;
+      if (q2 === "없음") ops -= 1;
+
+      let regEsg = 3;
+      const rMap = { 없음: 1, "일부 확인": 3, "전문가 검토 완료": 5, "잘 모르겠음": 2 };
+      regEsg = rMap[q7] || regEsg;
+      if (q9.includes("ESG 대응")) regEsg -= 1;
+
+      const dims = {
+        productDifferentiation: Math.max(1, Math.min(5, productDiff)),
+        globalMarketingAssets: Math.max(1, Math.min(5, marketing)),
+        certificationTrust: Math.max(1, Math.min(5, cert)),
+        buyerDiscovery: Math.max(1, Math.min(5, buyer)),
+        exportOperations: Math.max(1, Math.min(5, ops)),
+        regulationEsg: Math.max(1, Math.min(5, regEsg)),
+      };
+
+      if (q9.includes("해외시장 정보")) dims.productDifferentiation = Math.max(1, dims.productDifferentiation - 1);
+      if (q9.includes("현지화 자료")) dims.globalMarketingAssets = Math.max(1, dims.globalMarketingAssets - 1);
+      if (q9.includes("인증·규제")) dims.certificationTrust = Math.max(1, dims.certificationTrust - 1);
+      if (q9.includes("바이어 발굴")) dims.buyerDiscovery = Math.max(1, dims.buyerDiscovery - 1);
+      if (q9.includes("계약·물류") || q9.includes("물류비")) dims.exportOperations = Math.max(1, dims.exportOperations - 1);
+      if (q9.includes("온라인 마케팅")) dims.globalMarketingAssets = Math.max(1, dims.globalMarketingAssets - 1);
+
+      const labelKey = {
+        productDifferentiation: "제품·차별화 역량",
+        globalMarketingAssets: "해외마케팅 자료 역량",
+        certificationTrust: "인증·신뢰자료 역량",
+        buyerDiscovery: "바이어 발굴 역량",
+        exportOperations: "수출실무 대응력",
+        regulationEsg: "규제·ESG 대응력",
+      };
+
+      const reasons = {
+        productDifferentiation: "수출 실적·경험 답변과 제품 설명 충실도를 종합했습니다.",
+        globalMarketingAssets: "영문·현지어 카탈로그 보유와 온라인 마케팅 이용 답변을 반영했습니다.",
+        certificationTrust: "해외 인증·시험·특허 등 신뢰자료 보유 답변을 반영했습니다.",
+        buyerDiscovery: "바이어 발굴 채널 답변과 수출 어려움(바이어 선택 여부)을 반영했습니다.",
+        exportOperations: "수출 담당·현지화 역량과 계약·물류 관련 어려움 답변을 반영했습니다.",
+        regulationEsg: "목표국 규제 확인 여부와 ESG 관련 어려움 답변을 반영했습니다.",
+      };
+
+      /** @type {WeaknessItem[]} */
+      const list = Object.keys(dims).map((k) => ({
+        key: k,
+        label: labelKey[k],
+        score: dims[k],
+        reason: reasons[k],
+      }));
+
+      list.sort((a, b) => a.score - b.score);
+      const topWeak = list.slice(0, 3);
+
+      return {
+        scores: dims,
+        scoreLabels: labelKey,
+        topWeaknesses: topWeak,
+        wishAreas: q10,
+      };
+    }
+
+        /** mockAnalyzeCompany 보조: ?�명 길이 ?�래�?(calculateDiagnosis?�서 ?�용) */
+    function enrichCompanyAnalysis(base, companyData) {
+      return {
+        ...base,
+        productDescriptionRich: (companyData.productDescription || "").length >= 40,
+      };
+    }
+
+    /**
+     * 부족역?�과 ?�로그램 ?�스??매칭 ?�수??
+     * @param {WeaknessItem[]} weaknesses
+     * @param {GovernmentProgram[]} programDatabase
+     * @returns {ProgramRecommendation[]}
+     */
+    function matchGovernmentPrograms(weaknesses, programDatabase) {
+      const db = programDatabase.length ? programDatabase : mockGovernmentPrograms;
+      const rules = [
+        {
+          keys: ["globalMarketingAssets"],
+          tokens: ["카탈로그", "홍보", "디자인", "영상", "콘텐츠", "마케팅", "온라인", "광고", "랜딩"],
+        },
+        {
+          keys: ["certificationTrust"],
+          tokens: ["인증", "시험", "규격", "ce", "fda", "iso", "특허", "지식재산"],
+        },
+        {
+          keys: ["buyerDiscovery"],
+          tokens: ["바이어", "전시회", "상담회", "무역상담회", "해외영업", "매칭"],
+        },
+        {
+          keys: ["exportOperations"],
+          tokens: ["통번역", "계약", "물류", "교육", "컨설팅", "실무"],
+        },
+        {
+          keys: ["regulationEsg"],
+          tokens: ["esg", "탄소", "환경규제", "공급망", "규제대응"],
+        },
+        {
+          keys: ["productDifferentiation"],
+          tokens: ["시장조사", "해외시장", "타깃국가", "진출전략", "경쟁사"],
+        },
+      ];
+
+      const weakKeys = new Set(weaknesses.map((w) => w.key));
+      const scored = db.map((prog, index) => {
+        const hay = [prog.supportArea, prog.description, prog.keywords]
+          .filter(Boolean)
+          .join(" ")
+          .toLowerCase();
+        let points = 0;
+        /** @type {string[]} */
+        const matchedWeak = [];
+        rules.forEach((rule) => {
+          const hitWeak = rule.keys.some((k) => weakKeys.has(k));
+          if (!hitWeak) return;
+          const hitTok = rule.tokens.some((t) => hay.includes(t));
+          if (hitTok) {
+            points += 4;
+            matchedWeak.push(rule.keys.find((k) => weakKeys.has(k)) || rule.keys[0]);
+          }
+        });
+        if (prog.target) points += 0.5;
+        return { prog, points, matchedWeak: Array.from(new Set(matchedWeak)), index };
+      });
+
+      scored.sort((a, b) => b.points - a.points || a.index - b.index);
+      const top = scored.slice(0, 5);
+
+      return top.map((item, rank) => {
+        const prog = item.prog;
+        const weakLabels = item.matchedWeak.map((k) => {
+          const found = weaknesses.find((w) => w.key === k);
+          return found ? found.label : k;
+        });
+        const primaryWeak = weakLabels[0] || weaknesses[0]?.label || "부족역량";
+        return {
+          priority: rank + 1,
+          programName: prog.programName || "(이름 미상 프로그램)",
+          agency: prog.agency || "-",
+          matchedWeaknesses: weakLabels.length ? weakLabels : weaknesses.map((w) => w.label),
+          reason: `${primaryWeak} 보완에 도움이 될 만한 키워드가 프로그램 설명·분야·키워드와 맞닿아 있습니다.`,
+          checklist: "지원자격·중복수혜·필수증빙(사업계획서, 수출실적) 등은 공고문에서 확인하세요.",
+          applicationPeriod: prog.applicationPeriod || "공고별 확인",
+          url: prog.url || "#",
+          program: prog,
+        };
+      });
+    }
+
+    /**
+     * API matchedPrograms    /**
+     * API matchedPrograms ??결과 카드??HTML
+     * @param {Record<string, unknown>[]} matched
+     */
+    function renderMatchedProgramsDetailHtml(matched) {
+      if (!Array.isArray(matched) || !matched.length) return "";
+      const cards = matched
+        .map((mp) => {
+          const name = escapeHtml(String(mp.programName || "(이름 미상)"));
+          const fit = escapeHtml(String(mp.fitLevel || ""));
+          const score = Number(mp.fitScore) || 0;
+          const report = escapeHtml(String(mp.reportText || ""));
+          const online =
+            mp.onlineLatestInfo && typeof mp.onlineLatestInfo === "object"
+              ? /** @type {Record<string, unknown>} */ (mp.onlineLatestInfo)
+              : {};
+          const summary = escapeHtml(String(online.summary || "확인 필요"));
+          const period = escapeHtml(String(online.applicationPeriod || "확인 필요"));
+          const applyUrl = escapeAttr(String(online.applicationUrl || ""));
+          const support = escapeHtml(String(online.supportDetails || "확인 필요"));
+          const checked = escapeHtml(String(online.lastCheckedAt || ""));
+          const risks = Array.isArray(mp.risksOrCheckpoints)
+            ? mp.risksOrCheckpoints.map((r) => escapeHtml(String(r))).join("; ")
+            : "";
+          return `
+            <article class="program-card program-card-enriched">
+              <div class="prio">${fit} · 적합도 ${score}</div>
+              <strong>${name}</strong>
+              <p style="margin:0.5rem 0 0;font-size:0.9rem;">${report}</p>
+              <div class="muted" style="margin-top:0.45rem;">
+                <div><strong>온라인 요약</strong> ${summary}</div>
+                <div style="margin-top:0.25rem;"><strong>신청기간</strong> ${period}</div>
+                <div style="margin-top:0.25rem;"><strong>지원내용</strong> ${support}</div>
+                ${
+                  applyUrl && applyUrl !== "확인 필요"
+                    ? `<div style="margin-top:0.25rem;"><a href="${applyUrl}" target="_blank" rel="noopener noreferrer">공식 신청·안내 링크</a></div>`
+                    : ""
+                }
+                ${checked ? `<div style="margin-top:0.25rem;"><strong>최종 확인</strong> ${checked}</div>` : ""}
+                ${risks ? `<div style="margin-top:0.25rem;"><strong>확인·리스크</strong> ${risks}</div>` : ""}
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+      return `
+        <div class="results-section" style="margin-top:1rem;">
+          <h4 style="margin:0 0 0.5rem;font-size:1rem;">🔎 공식 데이터 기반 최신 정보 (상위 추천)</h4>
+          <p class="muted" style="margin:0 0 0.75rem;font-size:0.85rem;">CSV 기본 DB와 공식 URL·OpenAI 구조화를 통한 참고입니다. 최종은 반드시 공고문으로 확인하세요.</p>
+          ${cards}
+        </div>
+      `;
+    }
+
+    /**
+     * 보고서 문단    /**
+     * 보고??문단 초안 (matchedPrograms.reportText ?�함)
+     * @param {CompanyForm} companyData
+     * @param {CompanyAnalysis} companyAnalysis
+     * @param {TradeAnalysis} tradeAnalysis
+     * @param {DiagnosisResult} diagnosis
+     * @param {ProgramRecommendation[]} recommendations
+     * @returns {string}
+     */
+    function generateReportDraft(companyData, companyAnalysis, tradeAnalysis, diagnosis, recommendations) {
+      const weakText = diagnosis.topWeaknesses.map((w) => `${w.label}(${w.score}/5)`).join(", ");
+      const progNames = recommendations.map((r) => r.programName).join(", ");
+      const matched = appState.matchedPrograms;
+      const enrichedParagraph =
+        Array.isArray(matched) && matched.length
+          ? " " +
+            matched
+              .map((mp) => String(mp.reportText || "").trim())
+              .filter(Boolean)
+              .join(" ")
+          : "";
+      return (
+        `본 기업(${companyAnalysis.companyName})은 주력 제품(${companyAnalysis.mainProduct})을 중심으로 수출 준비도를 진단한 결과, ` +
+        `우선 보완이 필요한 영역으로 ${weakText}이(가) 도출되었습니다. ` +
+        `홈페이지·제품 자료 기반 자동 분석 관점에서는 ${companyAnalysis.homepageFindings} ` +
+        `희망 진출국 수입 분석(UN Comtrade, HS ${tradeAnalysis.hsCode})에 따르면 ${tradeAnalysis.targetImportSummary || tradeAnalysis.globalImportTrend} ` +
+        `단기적으로는 해외 바이어 대응 자료·인증·규제 대응 중심으로 실행계획을 세우고, ` +
+        `중장기적으로는 바이어 발굴 채널 다변화 및 수출 규제 모니터링 체계를 갖추는 것이 바람직합니다. ` +
+        `이를 뒷받침하기 위해 정부지원 프로그램 측면에서는 ${progNames || "관련 공고"} 등을 우선 검토하는 것이 적절합니다.` +
+        enrichedParagraph +
+        ` (본 문단은 MVP 자동 생성 초안이며, 실제 컨설팅 시 검증·수정이 필요합니다.)`
+      );
+    }
+
+    function applyBrand() {
+      document.title = APP_BRAND.siteTitle;
+      const docTitle = document.getElementById("docTitle");
+      if (docTitle) docTitle.textContent = APP_BRAND.siteTitle;
+      const brandTitle = document.getElementById("brandTitle");
+      if (brandTitle) brandTitle.textContent = APP_BRAND.siteTitle;
+      const brandBadge = document.getElementById("brandBadge");
+      if (brandBadge) brandBadge.textContent = APP_BRAND.siteBadge;
+      const koriyoImg = document.getElementById("koriyoImg");
+      if (koriyoImg) koriyoImg.src = APP_BRAND.koriyoImage;
+      const cciLogo = document.getElementById("cciLogo");
+      if (cciLogo) cciLogo.src = APP_BRAND.cciLogo;
+      const thumb = document.getElementById("headerKoriyoThumb");
+      if (thumb) thumb.src = APP_BRAND.koriyoImage;
+    }
+
+    /**
+     * ?�문 진행�?0~100)???�라 코리?��? ?�외?�장 GOAL??가까워지???��? ?�정 UI
+     * @param {number} percent
+     */
+    function renderPixelJourney(percent) {
+      const pct = Math.min(100, Math.max(0, Number(percent) || 0));
+      const travelerLeft = 8 + (pct / 100) * 62;
+      return `
+        <div class="pixel-journey" aria-label="해외시장까지 ${Math.round(pct)}% 진행">
+          <div class="pixel-journey-sky">
+            <span class="pixel-cloud c1"></span>
+            <span class="pixel-cloud c2"></span>
+            <span class="pixel-cloud c3"></span>
+          </div>
+          <div class="pixel-ground">
+            <div class="pixel-path"></div>
+            <div class="pixel-goal" aria-hidden="true">
+              <div class="pixel-goal-flag"></div>
+              <div class="pixel-goal-globe"></div>
+              <div class="pixel-goal-label">해외시장<br />GOAL</div>
+            </div>
+            <div class="pixel-traveler" id="pixelTraveler" style="left:${travelerLeft}%">
+              <img src="${APP_BRAND.koriyoImage}" alt="" width="32" height="32" onerror="this.parentElement.classList.add('is-fallback')" />
+              <span class="pixel-traveler-sprite" aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="pixel-journey-caption">
+            <span>출발: 국내 준비</span>
+            <strong>${Math.round(pct)}% · 해외시장까지</strong>
+          </div>
+        </div>
+      `;
+    }
+
+    function setKoriyoMessage(stepKey) {
+      const hint = document.getElementById("stageHint");
+      const text = KORIYO_MESSAGES[stepKey] || KORIYO_MESSAGES.landing;
+      if (hint) hint.textContent = text;
+      const legacy = document.getElementById("koriyoSpeech");
+      if (legacy) legacy.textContent = text;
+    }
+
+    /** 이미지 로드 실패 시 emoji·텍스트 placeholder 표시 */
+    function bindAssetFallback(img, wrap) {
+      if (!img || !wrap) return;
+      const onFail = () => wrap.classList.add("is-fallback");
+      const onOk = () => {
+        if (img.naturalWidth > 0) wrap.classList.remove("is-fallback");
+      };
+      img.addEventListener("error", onFail);
+      img.addEventListener("load", onOk);
+      if (img.complete) {
+        if (img.naturalWidth > 0) onOk();
+        else onFail();
+      } else {
+        const test = new Image();
+        test.onload = () => {
+          if (test.naturalWidth > 0) wrap.classList.remove("is-fallback");
+        };
+        test.onerror = onFail;
+        test.src = img.src;
+      }
+    }
+
+    function setupAssetFallbacks(root) {
+      const scope = root && root.querySelectorAll ? root : document;
+      scope.querySelectorAll("[data-asset-fallback]").forEach((wrap) => {
+        const img = wrap.querySelector("img");
+        if (img) bindAssetFallback(img, wrap);
+      });
+    }
+
+    function setupKoriyoImageFallback() {
+      const wrap = document.getElementById("koriyoImgWrap");
+      const img = document.getElementById("koriyoImg");
+      if (wrap && img) bindAssetFallback(img, wrap);
+    }
+
+    function setupHeaderAssetFallbacks() {
+      document.querySelectorAll("header.brand [data-asset-fallback]").forEach((wrap) => {
+        const img = wrap.querySelector("img");
+        if (img) bindAssetFallback(img, wrap);
+      });
+    }
+
+    /**
+     * ?�단 진행 ?�계 UI
+     * @param {string} step
+     */
+    /**
+     * @param {string} step
+     */
+    function markFurthestProgress(step) {
+      const map = { company: 0, materials: 1, questions: 3, loading: 2, results: 5 };
+      const idx = map[step];
+      if (idx === undefined) return;
+      appState.furthestProgressIndex = Math.max(appState.furthestProgressIndex ?? -1, idx);
+    }
+
+    /**
+     * @param {string} step
+     * @returns {number}
+     */
+    function getActiveProgressIndex(step) {
+      if (step === "company") return 0;
+      if (step === "materials") return 1;
+      if (step === "questions") return appState.questionIndex < 5 ? 2 : 3;
+      if (step === "loading") return 2;
+      if (step === "results") return 5;
+      return -1;
+    }
+
+    /**
+     * @param {number} navIndex
+     */
+    function navigateByProgressIndex(navIndex) {
+      const nav = PROGRESS_NAV[navIndex];
+      if (!nav) return;
+      const furthest = appState.furthestProgressIndex ?? -1;
+      if (navIndex > furthest) return;
+      if (nav.needsResults && !appState.diagnosis) return;
+      if (nav.needsResults) {
+        renderStep("results");
+        if (nav.scrollId) {
+          setTimeout(() => {
+            document.getElementById(nav.scrollId)?.scrollIntoView({ behavior: "smooth", block: "start" });
+          }, 80);
+        }
+        return;
+      }
+      if (nav.step === "company" && appState.step !== "company") {
+        appState.companySubStep = 0;
+      }
+      if (nav.step === "questions") {
+        appState.surveyComplete = false;
+        appState.questionIndex = navIndex === 2 ? 0 : Math.min(5, QUESTIONS.length - 1);
+      }
+      saveState();
+      renderStep(nav.step);
+    }
+
+    function bindProgressNavClicks() {
+      const host = document.getElementById("progressSteps");
+      if (!host) return;
+      host.querySelectorAll("[data-progress-index]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const idx = Number(el.getAttribute("data-progress-index"));
+          if (Number.isFinite(idx)) navigateByProgressIndex(idx);
+        });
+      });
+    }
+
+    function renderProgress(step) {
+      const host = document.getElementById("progressSteps");
+      const track = document.querySelector(".progress-track");
+      if (!host) return;
+      if (step === "landing") {
+        host.innerHTML = "";
+        track?.classList.remove("is-journey-stage");
+        track?.classList.remove("is-quest-step-rail");
+        return;
+      }
+      track?.classList.remove("is-journey-stage");
+      track?.classList.add("is-quest-step-rail");
+      const activeIndex = getActiveProgressIndex(step);
+      const furthest = appState.furthestProgressIndex ?? -1;
+      const msgKey = step === "materials" || step === "csv" ? "materials" : step;
+      let hintRaw = KORIYO_MESSAGES[msgKey] || KORIYO_MESSAGES.landing;
+      if (step === "company") {
+        const sub = COMPANY_SUB_STEPS[appState.companySubStep ?? 0];
+        if (sub) hintRaw = sub.koriyo;
+      }
+      const hintText = escapeHtml(hintRaw);
+      const pills = PROGRESS_META.map((meta, idx) => {
+        const classes = ["quest-step-pill"];
+        const isActive = idx === activeIndex;
+        const isDone = idx < activeIndex;
+        if (isActive) classes.push("is-active");
+        if (isDone) classes.push("is-done");
+        if (idx > activeIndex) classes.push("is-future");
+        const label = escapeHtml(meta.label);
+        const icon = isDone ? "✓" : meta.emoji;
+        if (idx <= furthest) {
+          return (
+            '<button type="button" class="' +
+            classes.join(" ") +
+            '" data-progress-index="' +
+            idx +
+            '" title="' +
+            escapeAttr(meta.label + (isActive ? "" : " · 클릭하여 수정")) +
+            '" aria-label="' +
+            escapeAttr(meta.label + (isDone ? " 완료" : "")) +
+            '" aria-current="' +
+            (isActive ? "step" : "false") +
+            '"><span class="quest-step-pill-icon" aria-hidden="true">' +
+            icon +
+            '</span><span class="quest-step-pill-label">' +
+            label +
+            "</span></button>"
+          );
+        }
+        return (
+          '<span class="' +
+          classes.join(" ") +
+          '" aria-label="' +
+          escapeAttr(meta.label) +
+          '"><span class="quest-step-pill-icon" aria-hidden="true">' +
+          meta.emoji +
+          '</span><span class="quest-step-pill-label">' +
+          label +
+          "</span></span>"
+        );
+      }).join("");
+      host.innerHTML =
+        '<nav class="quest-step-rail" role="navigation" aria-label="수출 준비 진행 단계">' +
+        '<div class="quest-step-rail-pills">' +
+        pills +
+        "</div>" +
+        '<p class="quest-step-rail-hint" id="stageHint">' +
+        hintText +
+        "</p></nav>";
+      bindProgressNavClicks();
+    }
+
+    /**
+     * 메인 ?�텝 ?�더�??�우??
+     * @param {string} stepName
+     */
+    function renderStep(stepName) {
+      if (stepName !== "landing") markFurthestProgress(stepName);
+      appState.step = stepName;
+      const main = document.getElementById("mainSteps");
+      if (!main) return;
+      renderProgress(stepName);
+      const msgKey = stepName === "materials" ? "materials" : stepName === "csv" ? "materials" : stepName;
+      setKoriyoMessage(msgKey);
+      if (stepName === "landing") main.innerHTML = renderLanding();
+      else if (stepName === "company") main.innerHTML = renderCompanyForm();
+      else if (stepName === "materials" || stepName === "csv") main.innerHTML = renderMaterialsStep();
+      else if (stepName === "questions") main.innerHTML = renderQuestionStep();
+      else if (stepName === "loading") main.innerHTML = renderLoading();
+      else if (stepName === "results") {
+        main.innerHTML = buildResultsHtml();
+        renderComtradeCharts();
+      }
+      const isSurvey = stepName === "questions";
+      document.body.classList.toggle("survey-app-mode", isSurvey);
+      document.body.classList.toggle("game-stage-mode", stepName !== "landing");
+      document.body.classList.toggle("game-console-mode", stepName !== "landing");
+      document.querySelector(".app-shell")?.classList.toggle("survey-app-mode", isSurvey);
+      const layoutGrid = document.querySelector(".layout-grid");
+      layoutGrid?.classList.remove("with-guide");
+      layoutGrid?.classList.toggle("survey-game-mode", isSurvey);
+      document.getElementById("koriyoGuide")?.setAttribute("hidden", "");
+      if (isSurvey) document.querySelector(".app-foot")?.setAttribute("hidden", "");
+      else document.querySelector(".app-foot")?.removeAttribute("hidden");
+      document.body.dataset.step = stepName;
+      bindStepEvents(stepName);
+      setupAssetFallbacks(main);
+      const progressHost = document.getElementById("progressSteps");
+      if (progressHost) setupAssetFallbacks(progressHost);
+      saveState();
+    }
+
+    function renderKoriyoGuide(message, opts) {
+      const size = (opts && opts.size) || "md";
+      const imgSrc = opts && opts.suit ? APP_BRAND.koriyoSuitImage : APP_BRAND.koriyoImage;
+      const onerr =
+        opts && opts.suit
+          ? `onerror="if(!this.dataset.usedFallback){this.dataset.usedFallback='1';this.src='${APP_BRAND.koriyoImage}'}"`
+          : `onerror="this.closest('[data-asset-fallback]')?.classList.add('is-fallback')"`;
+      const inlineCls = size === "xs" ? " koriyo-guide--inline" : "";
+      return (
+        '<div class="koriyo-guide koriyo-guide--' +
+        size +
+        inlineCls +
+        '" data-asset-fallback role="complementary" aria-label="코리요 안내">' +
+        '<div class="koriyo-guide-avatar"><img class="koriyo-mascot koriyo-guide-img" src="' +
+        imgSrc +
+        '" alt="코리요" width="56" height="56" ' +
+        onerr +
+        ' /><span class="koriyo-guide-fallback asset-fallback" aria-hidden="true"></span></div>' +
+        '<div class="koriyo-guide-bubble speech-bubble">' +
+        message +
+        "</div></div>"
+      );
+    }
+
+    function renderMissionClearScene() {
+      return (
+        '<div class="mission-clear-scene" aria-label="모험 완료">' +
+        '<div class="mission-clear-deco" aria-hidden="true">' +
+        '<span class="mission-deco-flag"></span><span class="mission-deco-medal">🏅</span>' +
+        '<span class="mission-deco-trophy">🏆</span>' +
+        '<span class="mission-deco-star s1">✦</span><span class="mission-deco-star s2">✦</span>' +
+        '<span class="mission-deco-star s3">✦</span></div>' +
+        '<div class="mission-clear-body">' +
+        '<div class="mission-clear-layout">' +
+        '<div class="mission-clear-copy">' +
+        '<p class="mission-clear-label">MISSION CLEAR</p>' +
+        '<h2 class="mission-clear-title">모험 완료</h2>' +
+        '<p class="mission-clear-sub">코리요가 해외시장 GOAL에 도착했습니다</p>' +
+        '</div>' +
+        '<div class="mission-clear-visual">' +
+        '<div class="mission-goal-koriyo" data-asset-fallback>' +
+        '<img class="koriyo-mascot koriyo-clear-img journey-player-sprite" src="' +
+        APP_BRAND.koriyoSuitImage +
+        '" alt="코리요" width="88" height="88" data-fallback-src="' +
+        APP_BRAND.koriyoImage +
+        '" onerror="if(!this.dataset.usedFallback){this.dataset.usedFallback=\'1\';this.src=this.getAttribute(\'data-fallback-src\')}" />' +
+        '<span class="journey-player-fallback" aria-hidden="true"></span></div>' +
+        '<div class="mission-goal-platform"><span class="mission-goal-flagpole"></span><span class="mission-goal-pin">GOAL</span></div>' +
+        '</div></div></div></div>'
+      );
+    }
+
+    function renderLanding() {
+      const mapNodes = PROGRESS_META.map((m, i) => {
+        const cls =
+          "adventure-preview-node" +
+          (i === 0 ? " is-start" : "") +
+          (i === PROGRESS_META.length - 1 ? " is-goal" : "");
+        return (
+          '<span class="' +
+          cls +
+          '"><span class="adventure-preview-icon">' +
+          m.emoji +
+          '</span><span class="adventure-preview-label">' +
+          escapeHtml(m.label) +
+          "</span></span>"
+        );
+      }).join("");
+      return `
+        <section class="step active landing-card pixel-landing adventure-start">
+          <div class="adventure-start-hero">
+            <span class="adventure-level-badge">STAGE 1 · 출발지</span>
+            <h2 class="hero-title">코리요와 함께하는 수출 준비 모험</h2>
+            <p class="hero-sub">기업 정보 → 설문 → 분석 → <strong>GOAL</strong>까지, 게임형 설문으로 수출 준비도를 확인합니다.</p>
+            ${renderKoriyoGuide(escapeHtml(KORIYO_MESSAGES.landing), { size: "sm" })}
+          </div>
+          <div class="adventure-map-preview" aria-label="여정 미리보기">
+            <div class="adventure-map-preview-head">
+              <span>START</span>
+              <span class="adventure-map-preview-arrow" aria-hidden="true">→</span>
+              <span>GOAL · 해외시장</span>
+            </div>
+            <div class="adventure-map-preview-track">${mapNodes}</div>
+          </div>
+          <div class="landing-pill-row">
+            <span class="landing-pill">기업 분석</span>
+            <span class="landing-pill">HS Code · Comtrade</span>
+            <span class="landing-pill">정부지원 매칭</span>
+          </div>
+          <div class="btn-row adventure-start-cta">
+            <button type="button" class="btn btn-primary" data-action="start">모험 시작하기 →</button>
+          </div>
+          <div class="landing-features">
+            <div class="mini-card"><strong>① 기업정보</strong>홈페이지·제품 설명 기반 기업 개요</div>
+            <div class="mini-card"><strong>② 무역동향</strong>희망 진출국 HS 수입 (UN Comtrade)</div>
+            <div class="mini-card"><strong>③ 지원 매칭</strong>부족역량 연계 정부지원 추천</div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderCompanyFieldHtml(field, company) {
+      const value = company[field.key] || "";
+      const label = escapeHtml(field.label);
+      const hint = field.hint ? `<span class="hint">${escapeHtml(field.hint)}</span>` : "";
+      if (field.type === "textarea") {
+        return `<label class="field">${label}${hint}<textarea data-field="${escapeHtml(
+          field.key
+        )}" placeholder="${escapeAttr(field.placeholder || "")}">${escapeHtml(value)}</textarea></label>`;
+      }
+      const attrs = [
+        `type="${field.type}"`,
+        `data-field="${escapeHtml(field.key)}"`,
+        `value="${escapeAttr(value)}"`,
+      ];
+      if (field.placeholder) attrs.push(`placeholder="${escapeAttr(field.placeholder)}"`);
+      if (field.autocomplete) attrs.push(`autocomplete="${field.autocomplete}"`);
+      if (field.inputmode) attrs.push(`inputmode="${field.inputmode}"`);
+      return `<label class="field">${label}${hint}<input ${attrs.join(" ")} /></label>`;
+    }
+
+    function validateCompanySubStep(subIdx) {
+      const c = appState.company;
+      if (subIdx === 0 && !c.name.trim()) {
+        return { ok: false, message: "기업명을 입력해 주세요." };
+      }
+      if (subIdx === 2 && !c.mainProduct.trim()) {
+        return { ok: false, message: "주력 제품명을 입력해 주세요." };
+      }
+      return { ok: true };
+    }
+
+    function showCompanySubError(message) {
+      const err = document.getElementById("companySubError");
+      if (!err) return;
+      if (message) {
+        err.textContent = message;
+        err.hidden = false;
+      } else {
+        err.hidden = true;
+      }
+    }
+
+    /** 기업정보 sub-step 다음 (마지막이면 제품자료로) */
+    function advanceCompanySubStep() {
+      const subIdx = appState.companySubStep ?? 0;
+      const check = validateCompanySubStep(subIdx);
+      if (!check.ok) {
+        showCompanySubError(check.message);
+        return false;
+      }
+      showCompanySubError("");
+      if (subIdx < COMPANY_SUB_STEPS.length - 1) {
+        appState.companySubStep = subIdx + 1;
+        saveState();
+        renderStep("company");
+        return true;
+      }
+      renderStep("materials");
+      return true;
+    }
+
+    function retreatCompanySubStep() {
+      if ((appState.companySubStep ?? 0) > 0) {
+        appState.companySubStep -= 1;
+        saveState();
+        renderStep("company");
+      }
+    }
+
+    /** Enter 키로 다음 단계 이동 */
+    function handleGlobalKeydown(ev) {
+      if (ev.key !== "Enter") return;
+      if (ev.isComposing) return;
+      if (ev.defaultPrevented) return;
+
+      const step = appState.step;
+      if (step === "loading") return;
+
+      const target = ev.target;
+      if (target instanceof HTMLElement) {
+        if (target.tagName === "TEXTAREA" && !ev.ctrlKey && !ev.metaKey) return;
+        if (target.tagName === "BUTTON" && target.classList.contains("survey-option-btn")) {
+          ev.preventDefault();
+          if (step === "questions" && !appState.surveyComplete) onQuestionNext();
+          return;
+        }
+        if (target.tagName === "BUTTON" || target.tagName === "A") return;
+        if (target.closest(".quest-step-pill[data-progress-index]")) return;
+        if (target.type === "file") return;
+      }
+
+      if (step === "landing") {
+        ev.preventDefault();
+        document.querySelector('[data-action="start"]')?.click();
+        return;
+      }
+      if (step === "company") {
+        ev.preventDefault();
+        advanceCompanySubStep();
+        return;
+      }
+      if (step === "materials" || step === "csv") {
+        ev.preventDefault();
+        document.querySelector('[data-action="next-questions"]')?.click();
+        return;
+      }
+      if (step === "questions") {
+        ev.preventDefault();
+        if (appState.surveyComplete) {
+          document.querySelector('[data-action="start-analysis"]')?.click();
+        } else {
+          onQuestionNext();
+        }
+        return;
+      }
+      if (step === "results") return;
+    }
+
+    function updateCompanyStageHint() {
+      const sub = COMPANY_SUB_STEPS[appState.companySubStep ?? 0];
+      const hint = document.getElementById("stageHint");
+      if (hint && sub) hint.textContent = sub.koriyo;
+    }
+
+    function renderCompanyForm() {
+      const subIdx = appState.companySubStep ?? 0;
+      const sub = COMPANY_SUB_STEPS[subIdx];
+      const c = appState.company;
+      const total = COMPANY_SUB_STEPS.length;
+      const fieldsHtml = sub.fields.map((f) => renderCompanyFieldHtml(f, c)).join("");
+      const isFirst = subIdx === 0;
+      const isLast = subIdx === total - 1;
+      return `
+        <section class="step active game-stage-content">
+          <div class="game-quest-arena">
+            <article class="game-quest-window quest-panel pixel-quest-step">
+              <header class="game-quest-header">
+                <span class="game-quest-chapter">퀘스트 1 · 기업정보</span>
+                <h2 class="game-quest-title">${escapeHtml(sub.title)}</h2>
+                <span class="game-quest-step-pill">단계 ${subIdx + 1} / ${total}</span>
+              </header>
+              <div class="game-quest-koriyo">
+                ${renderKoriyoGuide(escapeHtml(sub.koriyo), { size: "lg" })}
+              </div>
+              <div class="game-quest-fields quest-form">
+                ${fieldsHtml}
+              </div>
+              <p class="company-sub-error muted" id="companySubError" hidden role="alert"></p>
+              <div class="game-quest-nav btn-row">
+                ${
+                  isFirst
+                    ? '<button type="button" class="btn btn-ghost" data-action="back-landing">← 출발지</button>'
+                    : '<button type="button" class="btn btn-ghost" data-action="company-sub-prev">← 이전</button>'
+                }
+                ${
+                  isLast
+                    ? '<button type="button" class="btn btn-primary" data-action="company-sub-next">다음 퀘스트 →</button>'
+                    : '<button type="button" class="btn btn-primary" data-action="company-sub-next">다음 →</button>'
+                }
+              </div>
+              <p class="quest-key-hint muted">Enter 키로 다음 · 상단 단계 버튼을 누르면 지난 단계를 수정할 수 있어요</p>
+            </article>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderMaterialsStep() {
+      const progCount = appState.programDatabase.length || mockGovernmentPrograms.length;
+      const csvLabel =
+        appState.programsCsvSource === "mock"
+          ? `내장 예시 ${progCount}건`
+          : `고정 CSV ${progCount}건`;
+      const mat = appState.materials.files || [];
+      const matLabel = mat.length ? mat.map((f) => f.name).join(", ") : "선택된 파일 없음 (선택 사항)";
+      return `
+        <section class="step active game-stage-content">
+          <div class="game-quest-arena">
+            <article class="game-quest-window quest-panel pixel-quest-step">
+              <header class="game-quest-header">
+                <span class="game-quest-chapter">퀘스트 2 · 제품자료</span>
+                <h2 class="game-quest-title">제품 자료 업로드</h2>
+              </header>
+              <div class="game-quest-koriyo">
+                ${renderKoriyoGuide(escapeHtml("회사 소개·브로셔를 올려주시면 분석에 반영해요. 없어도 다음 단계로 진행할 수 있어요."), { size: "lg" })}
+              </div>
+              <p class="quest-lead muted" style="font-size:1.1rem;text-align:center;">PDF·이미지·PPT·TXT 등 자료를 선택해 주세요. (등록된 지원사업 ${escapeHtml(csvLabel)})</p>
+              <div class="upload-zone quest-upload game-quest-fields">
+                <div><strong style="font-size:1.15rem;">브로셔 / 회사 자료 (복수 선택 가능)</strong></div>
+                <input type="file" multiple accept="${MATERIAL_ACCEPT}" data-action="materials-file" style="font-size:1rem;padding:0.75rem;" />
+                <div class="pill-info" id="materialsStatusPill" style="font-size:1.05rem;">📎 ${escapeHtml(matLabel)}</div>
+              </div>
+              <p class="muted" style="margin-top:1rem;font-size:1rem;text-align:center;">
+                TXT는 본문을 분석에 반영합니다. PDF·이미지는 파일명만 저장되며 URL·제품 설명과 함께 활용됩니다.
+              </p>
+              <div class="game-quest-nav btn-row">
+                <button type="button" class="btn btn-ghost" data-action="back-company">← 이전</button>
+                <button type="button" class="btn btn-primary" data-action="next-questions">다음 퀘스트 →</button>
+              </div>
+              <p class="quest-key-hint muted">Enter 키로 다음 · 상단 단계 버튼을 누르면 지난 단계를 수정할 수 있어요</p>
+            </article>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderQuestionStep() {
+      if (typeof SurveyGameUI !== "undefined" && typeof CharacterStages !== "undefined") {
+        return SurveyGameUI.renderSurveyGame({
+          questions: QUESTIONS,
+          answers: appState.answers,
+          currentIndex: appState.questionIndex,
+          surveyComplete: Boolean(appState.surveyComplete),
+          escapeHtml,
+          escapeAttr,
+          stages: CharacterStages.CHARACTER_STAGES,
+          getCurrentStage: CharacterStages.getCurrentStage,
+          koriyoImage: APP_BRAND.koriyoImage,
+          countAnswered: countSurveyAnswersFilled,
+        });
+      }
+      const idx = appState.questionIndex;
+      const q = QUESTIONS[idx];
+      return `<section class="step active card"><p>${escapeHtml(q.text)}</p>
+        <p class="muted">설문 UI 모듈을 불러오지 못했습니다. 페이지를 새로고침해 주세요.</p></section>`;
+    }
+
+    function renderResultsBrandBar() {
+      return `
+        <div class="results-brand-bar" data-asset-fallback>
+          <img class="results-brand-logo logo-cci" src="${APP_BRAND.cciLogo}" alt="화성상공회의소" width="120" height="40" onerror="this.closest('[data-asset-fallback]')?.classList.add('is-fallback')" />
+          <span class="asset-fallback results-brand-logo-fallback" aria-hidden="true">화성상공회의소</span>
+          <div class="results-brand-copy">
+            <span class="results-brand-badge">${escapeHtml(APP_BRAND.siteBadge)}</span>
+            <p class="results-brand-sub muted">사전 기업 분석 · 수출 준비 진단 결과</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderLoading() {
+      return `
+        <section class="step active game-stage-content">
+          <div class="game-loading-arena">
+            <div class="game-loading-window">
+              <div class="game-loading-koriyo-wrap" data-asset-fallback>
+                <img class="koriyo-mascot" src="${APP_BRAND.koriyoImage}" alt="코리요" width="140" height="140" onerror="this.closest('[data-asset-fallback]')?.classList.add('is-fallback')" />
+                <span class="journey-player-fallback" aria-hidden="true"></span>
+              </div>
+              <h2 class="game-loading-title">코리요가 분석 중입니다</h2>
+              <p class="game-loading-sub">기업·무역·지원사업 데이터를 모험 맵 끝까지 정리하고 있어요</p>
+              <ul class="game-loading-steps loading-list" id="loadingList">
+                <li data-load="0" class="active">기업 분석 — 홈페이지·제품 정보 확인</li>
+                <li data-load="1">무역 데이터 분석 — 희망 진출국 수입 (UN Comtrade)</li>
+                <li data-load="2">수출 준비도 진단 — 부족 역량 점검</li>
+                <li data-load="3">지원사업 매칭 — 정부지원 프로그램 연결</li>
+                <li data-load="4">보고서 생성 — 컨설팅 초안 정리</li>
+              </ul>
+              <div class="game-loading-bar" aria-hidden="true">
+                <div class="game-loading-bar-fill" style="width:20%"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    /** 결과 ?�면 HTML ?�성 (renderResults?�서???�사?? */
+
+    function formatTradeUsd(n) {
+      const v = Number(n) || 0;
+      if (v >= 1e9) return (v / 1e9).toFixed(1) + "B";
+      if (v >= 1e6) return (v / 1e6).toFixed(1) + "M";
+      if (v >= 1e3) return (v / 1e3).toFixed(1) + "K";
+      return String(Math.round(v));
+    }
+
+    function renderComtradeRefetchForm() {
+      const c = appState.company;
+      const hsDigits = String(c.hsCode || "").replace(/\D/g, "").slice(0, 6);
+      return (
+        '<form class="comtrade-refetch-form" id="comtradeRefetchForm" novalidate>' +
+        '<p class="comtrade-refetch-lead">HS Code를 나중에 넣거나 바꿀 수 있습니다. 수출국은 <strong>대한민국</strong>으로 고정되며, UN Comtrade API만 사용합니다.</p>' +
+        '<div class="comtrade-refetch-fields">' +
+        '<label>HS Code (6자리)<input type="text" id="comtradeHsInput" data-comtrade-field="hsCode" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="330499" value="' +
+        escapeAttr(hsDigits) +
+        '" autocomplete="off" /></label>' +
+        '<label>희망 진출국<input type="text" id="comtradeCountryInput" data-comtrade-field="targetCountry" placeholder="예: 베트남, Vietnam" value="' +
+        escapeAttr(c.targetCountry || "") +
+        '" autocomplete="off" /></label>' +
+        "</div>" +
+        '<button type="submit" class="btn btn-primary" id="comtradeRefetchBtn">UN Comtrade 다시 조회</button>' +
+        '<p class="company-sub-error" id="comtradeRefetchError" hidden role="alert"></p>' +
+        "</form>"
+      );
+    }
+
+    async function refetchComtradeOnResults() {
+      const errEl = document.getElementById("comtradeRefetchError");
+      const btn = document.getElementById("comtradeRefetchBtn");
+      const hsRaw = document.getElementById("comtradeHsInput");
+      const countryRaw = document.getElementById("comtradeCountryInput");
+      const hs = String(hsRaw && hsRaw.value ? hsRaw.value : "").replace(/\D/g, "");
+      const country = String(countryRaw && countryRaw.value ? countryRaw.value : "").trim();
+      if (errEl) errEl.hidden = true;
+      if (hs.length !== 6) {
+        if (errEl) {
+          errEl.textContent = "HS Code는 숫자 6자리로 입력해 주세요.";
+          errEl.hidden = false;
+        }
+        hsRaw?.focus();
+        return;
+      }
+      if (!country) {
+        if (errEl) {
+          errEl.textContent = "희망 진출국을 입력해 주세요.";
+          errEl.hidden = false;
+        }
+        countryRaw?.focus();
+        return;
+      }
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "조회 중…";
+      }
+      appState.company.hsCode = hs;
+      appState.company.targetCountry = country;
+      saveState();
+      try {
+        const tradeAnalysis = await fetchUNComtradeData(hs, country);
+        appState.tradeAnalysis = tradeAnalysis;
+        appState.tradeAnalysisVersion = TRADE_ANALYSIS_VERSION;
+        saveState();
+        renderStep("results");
+      } catch (e) {
+        const msg = e instanceof Error ? e.message : String(e);
+        if (errEl) {
+          errEl.textContent = msg || "Comtrade 조회에 실패했습니다.";
+          errEl.hidden = false;
+        }
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "UN Comtrade 다시 조회";
+        }
+      }
+    }
+
+    function buildResultsHtml() {
+      const ca = appState.companyAnalysis;
+      const tr = appState.tradeAnalysis;
+      const dg = appState.diagnosis;
+      const recs = appState.recommendations;
+      if (!ca || !tr || !dg) {
+        return `<section class="step active card"><p>결과 데이터가 없습니다. 처음부터 다시 진행해 주세요.</p>
+          <button type="button" class="btn btn-primary" data-action="reset">처음으로</button></section>`;
+      }
+      const scoresHtml = Object.keys(dg.scores)
+        .map((k) => {
+          return `<div class="score-item game-stat-item"><strong>${dg.scoreLabels[k]}</strong><span>${dg.scores[k]} / 5</span></div>`;
+        })
+        .join("");
+      const weakHtml = dg.topWeaknesses
+        .map(
+          (w) =>
+            `<li><strong>${escapeHtml(w.label)} · ${w.score}/5</strong><br /><span class="muted">${escapeHtml(
+              w.reason
+            )}</span></li>`
+        )
+        .join("");
+      const recHtml = recs
+        .map((r) => {
+          return `
+            <div class="program-card quest-reward-card">
+              <div class="prio"><span class="results-quest-badge">퀘스트</span> 우선순위 ${r.priority}</div>
+              <strong>${escapeHtml(r.programName)}</strong>
+              <div class="muted">시행/주관기관: ${escapeHtml(r.agency)}</div>
+              <div style="margin-top:0.45rem;"><span class="tag">보완 가능 부족역량</span> ${escapeHtml(
+                r.matchedWeaknesses.join(", ")
+              )}</div>
+              <p style="margin:0.5rem 0 0;font-size:0.9rem;">${escapeHtml(r.reason)}</p>
+              <p class="muted" style="margin:0.35rem 0 0;"><strong>신청 전 확인사항:</strong> ${escapeHtml(
+                r.checklist
+              )}</p>
+              <p class="muted" style="margin:0.2rem 0 0;"><strong>신청기간:</strong> ${escapeHtml(
+                r.applicationPeriod
+              )}</p>
+              <p style="margin:0.45rem 0 0;"><a href="${escapeAttr(r.url)}" target="_blank" rel="noopener noreferrer">프로그램 링크 열기</a></p>
+            </div>
+          `;
+        })
+        .join("");
+      return `
+        <section class="step active card results-wrap pixel-results game-stage-content">
+          ${renderResultsBrandBar()}
+          ${renderMissionClearScene()}
+          <p class="lead results-intro">수출바우처 추천이 아닙니다. <strong>최종 스탯</strong>과 <strong>보완·지원 퀘스트</strong>를 확인하세요.</p>
+
+          <div class="results-section">
+            <h3>📋 A. 기업 자동분석 요약</h3>
+            <div class="mini-card" style="background:#fff;">
+              <div><strong>기업명</strong> ${escapeHtml(ca.companyName)}</div>
+              <div style="margin-top:0.35rem;"><strong>주력 제품</strong> ${escapeHtml(ca.mainProduct)}</div>
+              <div style="margin-top:0.35rem;"><strong>추정 업종</strong> ${escapeHtml(ca.estimatedIndustry)}</div>
+              <div style="margin-top:0.35rem;"><strong>홈페이지 기반 확인사항</strong><br /><span class="muted">${escapeHtml(
+                ca.homepageFindings
+              )}</span></div>
+              <div style="margin-top:0.35rem;"><strong>제품 차별점 요약</strong><br /><span class="muted">${escapeHtml(
+                ca.differentiationSummary
+              )}</span></div>
+              <div style="margin-top:0.35rem;"><strong>보유자료 수준</strong> ${escapeHtml(ca.materialLevel)}</div>
+              <div style="margin-top:0.35rem;"><strong>해외마케팅 자료 수준</strong> ${escapeHtml(ca.globalMarketingAssetLevel)}</div>
+            </div>
+          </div>
+
+          <div class="results-section comtrade-results-section">
+            <h3>🌏 B. 희망 진출국 수출 동향 (UN Comtrade)</h3>
+            <div class="comtrade-card mini-card">
+              ${renderComtradeRefetchForm()}
+              ${(() => {
+                const tca = tr.targetCountryAnalysis;
+                const countryLabel =
+                  tca && tca.matched && tca.label
+                    ? tca.label
+                    : tca && tca.input
+                      ? tca.input
+                      : "희망 진출국";
+                const statusCls = tr.comtradeLive ? "live" : "error";
+                const statusText = tr.comtradeLive
+                  ? "UN Comtrade API 실시간 조회"
+                  : escapeHtml(tr.comtradeError || "UN Comtrade 조회 실패");
+                const summary = escapeHtml(tr.targetImportSummary || tr.globalImportTrend || "");
+                const verdict =
+                  tca && tca.marketVerdictLabel
+                    ? `<span class="verdict-badge ${escapeHtml(tca.marketVerdict || "unknown")}">${escapeHtml(tca.marketVerdictLabel)}</span>`
+                    : "";
+                const stats =
+                  tca && tca.matched
+                    ? `<dl class="comtrade-stat-grid">
+                <div><dt>5년 수출 합계</dt><dd>USD ${formatTradeUsd(tca.totalImportValue)}</dd></div>
+                <div><dt>최근 2년 수출</dt><dd>USD ${formatTradeUsd(tca.recentImportValue)}</dd></div>
+                <div><dt>성장률(2년 vs 2년)</dt><dd>${Number(tca.growthRate) || 0}%</dd></div>
+              </dl>`
+                    : "";
+                const regionRows =
+                  tca && Array.isArray(tca.countries) && tca.countries.length
+                    ? `<div class="comtrade-region-table"><strong>권역 내 국가별</strong><ul>${tca.countries
+                        .map((c) => `<li>${escapeHtml(String(c.label ?? ""))} · 성장 ${Number(c.growthRate) || 0}%</li>`)
+                        .join("")}</ul></div>`
+                    : "";
+                const fitBox =
+                  tca && tca.marketFitReasons && tca.marketFitReasons.length
+                    ? `<div class="market-fit-box"><strong>시장 적합도</strong><ul>${tca.marketFitReasons.map((r) => "<li>" + escapeHtml(r) + "</li>").join("")}</ul></div>`
+                    : "";
+                return `<div class="comtrade-card-head">
+                <span class="comtrade-status ${statusCls}">${tr.comtradeLive ? "●" : "○"} ${statusText}</span>
+                <h4 class="comtrade-card-title">${escapeHtml(countryLabel)} · HS ${escapeHtml(tr.hsCode)} ${verdict}</h4>
+                <p class="comtrade-card-meta">수출국 대한민국(410) · HS 6자리 · 연간 수출(X) · UN Comtrade API</p>
+              </div>
+              <p class="chart-label" id="comtradeChartLabel"></p>
+              <div class="chart-wrap"><canvas id="comtradeTrendChart"></canvas></div>
+              <div id="comtradeChartEmpty" class="chart-empty" hidden>대한민국→희망 진출국 HS 6자리 수출 데이터가 없습니다. npm run dev 실행 후 다시 분석해 주세요.</div>
+              <p class="comtrade-summary">${summary}</p>
+              ${stats}
+              ${fitBox}
+              ${regionRows}
+              <p class="comtrade-opportunity"><strong>해석 포인트</strong><br />${escapeHtml(tr.opportunitiesForKoreanFirms)}</p>
+              <p class="comtrade-risks"><strong>데이터 한계</strong><br />${escapeHtml(tr.regulatoryNotes)}</p>
+              <p class="security-note comtrade-disclaimer">${escapeHtml(tr.dataDisclaimer)}</p>`;
+              })()}
+            </div>
+          </div>
+
+          <div class="results-section">
+            <h3><span class="results-quest-badge">스탯</span> C. 수출 준비도 · 보완 퀘스트</h3>
+            <div class="score-grid game-stat-grid">${scoresHtml}</div>
+            <p class="results-subheading">보완 퀘스트 TOP 3</p>
+            <ul class="weak-list quest-weak-list">${weakHtml}</ul>
+          </div>
+
+          <div class="results-section">
+            <h3 id="section-gov"><span class="results-quest-badge">퀘스트</span> D. 추천 지원 퀘스트</h3>
+            ${recHtml}
+            ${renderMatchedProgramsDetailHtml(appState.matchedPrograms)}
+          </div>
+
+          <div class="results-section">
+            <h3>🗺️ E. 실행 로드맵</h3>
+            <ul class="weak-list" style="border:none;background:transparent;padding-left:0;">
+              <li><strong>1개월 이내</strong> → 자료 보완 (카탈로그·인증 로드맵·회사소개 영문 정리)</li>
+              <li><strong>3개월 이내</strong> → 시장조사 및 인증 검토 (목표국 규제·경쟁사 스캔)</li>
+              <li><strong>6개월 이내</strong> → 바이어 발굴 및 전시회·상담회 참여 시나리오 실행</li>
+              <li><strong>12개월 이내</strong> → 목표국 진출 실행 (파일럿 수주·소량 테스트 계약)</li>
+            </ul>
+          </div>
+
+          <div class="results-section">
+            <h3 id="section-report">📄 F. 최종 모험 보고서</h3>
+            <div class="report-box pixel-report-scroll">${escapeHtml(appState.reportDraft)}</div>
+          </div>
+
+          <div class="security-note">
+            <strong>보안·운영 주의</strong><br />
+            OpenAI API Key와 UN Comtrade API Key는 절대 프론트엔드에 직접 넣지 마세요.<br />
+            실제 배포 시 Vercel Serverless Function 또는 별도 백엔드 API에서 호출하고, 키는 서버 환경변수로만 관리하세요.
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" data-action="reset">새로 진단하기</button>
+          </div>
+        </section>
+      `;
+    }
+
+        /**
+     * 결과 ?�면 마크?�을 반환?�거?? ?�요 ??DOM???�시 그릴 ???�출
+     * @returns {string}
+     */
+    function renderResults() {
+      return buildResultsHtml();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/`/g, "&#96;");
+    }
+
+    function bindStepEvents(stepName) {
+      if (stepName === "landing") {
+        document.querySelector('[data-action="start"]')?.addEventListener("click", () => {
+          appState.companySubStep = 0;
+          saveState();
+          renderStep("company");
+        });
+      }
+      if (stepName === "company") {
+        document.querySelectorAll("[data-field]").forEach((el) => {
+          el.addEventListener("input", () => {
+            const field = el.getAttribute("data-field");
+            if (field && field in appState.company) {
+              appState.company[field] = el.value;
+              saveState();
+            }
+            const err = document.getElementById("companySubError");
+            if (err) err.hidden = true;
+          });
+        });
+        document.querySelector('[data-action="back-landing"]')?.addEventListener("click", () => renderStep("landing"));
+        document.querySelector('[data-action="company-sub-prev"]')?.addEventListener("click", () => retreatCompanySubStep());
+        document.querySelector('[data-action="company-sub-next"]')?.addEventListener("click", () => advanceCompanySubStep());
+        document.querySelectorAll(".game-quest-fields input").forEach((el) => {
+          el.addEventListener("keydown", (ev) => {
+            if (ev.key === "Enter") {
+              ev.preventDefault();
+              ev.stopPropagation();
+              advanceCompanySubStep();
+            }
+          });
+        });
+        updateCompanyStageHint();
+      }
+      if (stepName === "materials" || stepName === "csv") {
+        document.querySelector('[data-action="back-company"]')?.addEventListener("click", () => {
+          appState.companySubStep = COMPANY_SUB_STEPS.length - 1;
+          saveState();
+          renderStep("company");
+        });
+        document.querySelector('[data-action="next-questions"]')?.addEventListener("click", () => {
+          appState.questionIndex = 0;
+          appState.surveyComplete = false;
+          appState.reportInput = null;
+          renderStep("questions");
+        });
+        document.querySelector('[data-action="materials-file"]')?.addEventListener("change", onMaterialsSelected);
+      }
+      if (stepName === "loading") {
+        runLoadingSequence();
+      }
+      if (stepName === "results") {
+        document.querySelector('[data-action="reset"]')?.addEventListener("click", resetAll);
+        document.getElementById("comtradeRefetchForm")?.addEventListener("submit", (ev) => {
+          ev.preventDefault();
+          void refetchComtradeOnResults();
+        });
+        document.querySelectorAll("[data-comtrade-field]").forEach((el) => {
+          el.addEventListener("input", () => {
+            const field = el.getAttribute("data-comtrade-field");
+            if (field === "hsCode") {
+              const digits = el.value.replace(/\D/g, "").slice(0, 6);
+              if (el.value !== digits) el.value = digits;
+              appState.company.hsCode = digits;
+            } else if (field === "targetCountry") {
+              appState.company.targetCountry = el.value.trim();
+            }
+            saveState();
+            const err = document.getElementById("comtradeRefetchError");
+            if (err) err.hidden = true;
+          });
+          el.addEventListener("keydown", (ev) => {
+            if (ev.key === "Enter") {
+              ev.preventDefault();
+              void refetchComtradeOnResults();
+            }
+          });
+        });
+      }
+    }
+
+    /**
+     * 고정 경로 ?��?지?�사??CSV 로드 (?��? API·검???�음)
+     */
+    async function loadFixedGovernmentPrograms() {
+      try {
+        const res = await fetch(APP_BRAND.programsCsvPath);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const text = await res.text();
+        const rows = parseCSV(text);
+        const programs = rowsToPrograms(rows);
+        if (programs.length) {
+          appState.programDatabase = programs;
+          appState.programsCsvSource = APP_BRAND.programsCsvPath;
+          return programs.length;
+        }
+      } catch (e) {
+        console.warn("[?��?지??CSV 고정 로드 ?�패, mock ?�용]", e);
+      }
+      appState.programDatabase = mockGovernmentPrograms.slice();
+      appState.programsCsvSource = "mock";
+      return appState.programDatabase.length;
+    }
+
+    /**
+     * @param {Event} ev
+     */
+    function onMaterialsSelected(ev) {
+      const input = /** @type {HTMLInputElement | null} */ (ev.target);
+      const fileList = input?.files;
+      if (!fileList || !fileList.length) return;
+      /** @type {{ name: string; size: number; type: string }[]} */
+      const files = [];
+      let textParts = [];
+      let pending = fileList.length;
+      const finish = () => {
+        pending -= 1;
+        if (pending > 0) return;
+        appState.materials.files = files;
+        appState.materials.extractedText = textParts.join("\n\n").slice(0, 12000);
+        const pill = document.getElementById("materialsStatusPill");
+        if (pill) {
+          pill.textContent = files.length
+            ? `?�� ${files.length}�??�료 (${files.map((f) => f.name).join(", ")})`
+            : "?�택???�일 ?�음";
+        }
+        saveState();
+      };
+      for (let i = 0; i < fileList.length; i += 1) {
+        const file = fileList[i];
+        files.push({ name: file.name, size: file.size, type: file.type || "" });
+        const isText = /\.txt$/i.test(file.name) || file.type.startsWith("text/");
+        if (isText) {
+          const reader = new FileReader();
+          reader.onload = () => {
+            textParts.push(`[${file.name}]\n${String(reader.result || "").slice(0, 4000)}`);
+            finish();
+          };
+          reader.onerror = () => finish();
+          reader.readAsText(file, "UTF-8");
+        } else {
+          finish();
+        }
+      }
+    }
+
+    function applySurveyAnswer(qid, opt) {
+      const q = QUESTIONS.find((x) => x.id === qid);
+      if (!q || !opt) return;
+      if (q.type === "single") {
+        appState.answers[qid] = opt;
+      } else {
+        const cur = Array.isArray(appState.answers[qid]) ? appState.answers[qid].slice() : [];
+        const idx = cur.indexOf(opt);
+        if (idx >= 0) cur.splice(idx, 1);
+        else cur.push(opt);
+        appState.answers[qid] = cur;
+      }
+      saveState();
+    }
+
+    function onSurveyGameClick(ev) {
+      const optBtn = ev.target.closest(".survey-option-btn");
+      if (optBtn) {
+        const qid = optBtn.getAttribute("data-qid");
+        const opt = optBtn.getAttribute("data-opt");
+        applySurveyAnswer(qid, opt);
+        renderStep("questions");
+        return;
+      }
+      const actionEl = ev.target.closest("[data-action]");
+      if (!actionEl) return;
+      const action = actionEl.getAttribute("data-action");
+      if (action === "q-prev") {
+        if (appState.surveyComplete) {
+          appState.surveyComplete = false;
+          renderStep("questions");
+          return;
+        }
+        if (appState.questionIndex > 0) {
+          appState.questionIndex -= 1;
+          renderStep("questions");
+        }
+        return;
+      }
+      if (action === "q-next") {
+        onQuestionNext();
+        return;
+      }
+      if (action === "survey-edit-last") {
+        appState.surveyComplete = false;
+        appState.questionIndex = QUESTIONS.length - 1;
+        renderStep("questions");
+        return;
+      }
+      if (action === "start-analysis") {
+        startAnalysisFromSurvey();
+      }
+    }
+
+    function onQuestionNext() {
+      if (appState.surveyComplete) return;
+      const q = QUESTIONS[appState.questionIndex];
+      const ans = appState.answers[q.id];
+      if (q.type === "single" && !ans) {
+        alert("?�택지�?골라주세??");
+        return;
+      }
+      if (q.type === "multi" && (!Array.isArray(ans) || ans.length === 0)) {
+        alert("??가지 ?�상 ?�택?�주?�요.");
+        return;
+      }
+      if (appState.questionIndex >= QUESTIONS.length - 1) {
+        appState.surveyComplete = true;
+        renderStep("questions");
+        return;
+      }
+      appState.questionIndex += 1;
+      renderStep("questions");
+    }
+
+    function startAnalysisFromSurvey() {
+      if (typeof ReportInputBuilder !== "undefined") {
+        appState.reportInput = ReportInputBuilder.buildReportInput(QUESTIONS, appState);
+        appState.reportInput.meta.progressPercent = 100;
+      }
+      saveState();
+      renderStep("loading");
+    }
+
+    function runLoadingSequence() {
+      const items = Array.from(document.querySelectorAll(".game-loading-steps li, .loading-list li"));
+      const barFill = document.querySelector(".game-loading-bar-fill");
+      let step = 0;
+      const timer = setInterval(() => {
+        items.forEach((li, i) => {
+          li.classList.toggle("active", i === step);
+        });
+        if (barFill && items.length) {
+          barFill.style.width = `${Math.min(100, ((step + 1) / items.length) * 100)}%`;
+        }
+        step += 1;
+        if (step >= items.length) {
+          clearInterval(timer);
+        }
+      }, 650);
+      setTimeout(() => {
+        void (async () => {
+          await finalizeAnalysis();
+          renderStep("results");
+        })();
+      }, 3000);
+    }
+
+    async function finalizeAnalysis() {
+      if (typeof ReportInputBuilder !== "undefined" && !appState.reportInput) {
+        appState.reportInput = ReportInputBuilder.buildReportInput(QUESTIONS, appState);
+      }
+      const companyData = getFormData();
+      const baseAnalysis = await callOpenAIForCompanyAnalysis(companyData);
+      const companyAnalysis = enrichCompanyAnalysis(baseAnalysis, companyData);
+      const tradeAnalysis = await fetchUNComtradeData(companyData.hsCode, companyData.targetCountry);
+      const diagnosis = calculateDiagnosis(appState.answers, companyAnalysis);
+      const recommendations = await fetchProgramRecommendations(diagnosis, companyAnalysis, tradeAnalysis);
+      const reportDraft = generateReportDraft(companyData, companyAnalysis, tradeAnalysis, diagnosis, recommendations);
+      appState.companyAnalysis = companyAnalysis;
+      appState.tradeAnalysis = tradeAnalysis;
+      appState.tradeAnalysisVersion = TRADE_ANALYSIS_VERSION;
+      appState.diagnosis = diagnosis;
+      appState.recommendations = recommendations;
+      appState.reportDraft = reportDraft;
+      saveState();
+    }
+
+    function renderComtradeCharts() {
+      if (typeof Chart === "undefined") return;
+      const tr = appState.tradeAnalysis;
+      if (!tr) return;
+      const tca = tr.targetCountryAnalysis;
+      const targetSeries =
+        tca && Array.isArray(tca.importSeries) && tca.importSeries.length
+          ? tca.importSeries
+          : Array.isArray(tr.importSeries) && tr.importSeries.length
+            ? tr.importSeries
+            : [];
+      const series = targetSeries.filter((p) => Number(p.value) > 0);
+      const canvas = document.getElementById("comtradeTrendChart");
+      const emptyEl = document.getElementById("comtradeChartEmpty");
+      const labelEl = document.getElementById("comtradeChartLabel");
+      if (!canvas) return;
+      if (!series.length) {
+        if (emptyEl) emptyEl.hidden = false;
+        canvas.hidden = true;
+        return;
+      }
+      if (emptyEl) emptyEl.hidden = true;
+      canvas.hidden = false;
+      if (labelEl) {
+        labelEl.textContent =
+          tr.chartLabel ||
+          (targetSeries.length && tca && tca.label
+            ? "대한민국→" + tca.label + " · HS " + tr.hsCode + " 연도별 수출액 (USD)"
+            : tca && tca.label
+              ? "대한민국→" + tca.label + " · HS " + tr.hsCode + " (UN Comtrade)"
+              : "HS " + tr.hsCode + " 연도별 수출 (UN Comtrade)");
+      }
+      const prev = Chart.getChart(canvas);
+      if (prev) prev.destroy();
+      const fmt = (v) => {
+        if (v >= 1e9) return (v / 1e9).toFixed(1) + "B";
+        if (v >= 1e6) return (v / 1e6).toFixed(1) + "M";
+        if (v >= 1e3) return (v / 1e3).toFixed(1) + "K";
+        return String(Math.round(v));
+      };
+      new Chart(canvas, {
+        type: "line",
+        data: {
+          labels: series.map((p) => p.year),
+          datasets: [
+            {
+              label: "수출액 (USD)",
+              data: series.map((p) => p.value),
+              borderColor: "#2563eb",
+              backgroundColor: "rgba(37, 99, 235, 0.12)",
+              fill: true,
+              tension: 0.25,
+              pointRadius: 4,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => "USD " + fmt(Number(ctx.parsed.y) || 0),
+              },
+            },
+          },
+          scales: {
+            y: {
+              ticks: {
+                callback: (v) => fmt(Number(v)),
+              },
+            },
+          },
+        },
+      });
+    }
+
+    async function resetAll() {
+      localStorage.removeItem(STORAGE_KEY);
+      appState = createInitialState();
+      await loadFixedGovernmentPrograms();
+      renderStep("landing");
+    }
+
+    async function init() {
+      applyBrand();
+      loadState();
+      if (appState.step === "csv") appState.step = "materials";
+      if (!appState.materials) appState.materials = { files: [], extractedText: "" };
+      if (appState.surveyComplete === undefined) appState.surveyComplete = false;
+      if (appState.reportInput === undefined) appState.reportInput = null;
+      if (appState.questionIndex === undefined || appState.questionIndex < 0) appState.questionIndex = 0;
+      if (typeof appState.companySubStep !== "number" || appState.companySubStep < 0) {
+        appState.companySubStep = 0;
+      }
+      if (appState.companySubStep >= COMPANY_SUB_STEPS.length) {
+        appState.companySubStep = COMPANY_SUB_STEPS.length - 1;
+      }
+      document.body.classList.toggle("game-console-mode", appState.step !== "landing");
+      await loadFixedGovernmentPrograms();
+      setupKoriyoImageFallback();
+      setupHeaderAssetFallbacks();
+      document.body.dataset.step = appState.step || "landing";
+      document.getElementById("mainSteps")?.addEventListener("click", (ev) => {
+        if (appState.step === "questions") onSurveyGameClick(ev);
+      });
+      document.addEventListener("keydown", handleGlobalKeydown);
+      renderStep(appState.step || "landing");
+    }
+
+    init();
+  </script>
+</body>
+</html>

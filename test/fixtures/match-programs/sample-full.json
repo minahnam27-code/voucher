@@ -1,0 +1,74 @@
+{
+  "companyProfile": {
+    "companyName": "테크노팜 주식회사",
+    "industry": "전기전자 부품",
+    "mainProduct": "산업용 센서 모듈",
+    "productDescription": "B2B 산업용 센서, 해외 인증 준비 중",
+    "employeeCount": "85",
+    "annualRevenue": "120억원",
+    "exportExperience": "수출초기",
+    "currentExportCountries": ["베트남"],
+    "targetCountry": "독일",
+    "targetRegion": "EU",
+    "hscode": "853650",
+    "certifications": ["ISO9001"],
+    "hasEnglishCatalog": false,
+    "hasBuyerNetwork": false,
+    "hasExportDedicatedStaff": true,
+    "hasOverseasCertification": false,
+    "hasEsgResponse": false
+  },
+  "diagnosis": {
+    "scores": {
+      "strategyLeadership": 3,
+      "technology": 4,
+      "productCompetitiveness": 3,
+      "marketing": 2,
+      "globalNetwork": 2,
+      "certificationTrust": 2,
+      "exportOperations": 3,
+      "regulationEsg": 3
+    },
+    "weaknesses": [
+      { "key": "certificationTrust", "label": "인증·신뢰자료", "score": 2, "reason": "목표국 규격 미충족" },
+      { "key": "globalMarketingAssets", "label": "해외마케팅 자료", "score": 2, "reason": "영문 자료 부족" }
+    ]
+  },
+  "marketAnalysis": {
+    "targetCountryAnalysis": {
+      "matched": true,
+      "label": "독일",
+      "reporterCode": "276",
+      "totalImportValue": 1.2e9,
+      "recentImportValue": 4.5e8,
+      "growthRate": 5.2,
+      "summary": "독일 시장 수입 추이 요약(샘플)."
+    },
+    "topImportCountries": ["미국", "중국", "독일"],
+    "potentialMarkets": ["폴란드", "체코"]
+  },
+  "programs": [
+    {
+      "programName": "해외규격 인증 취득 지원",
+      "agency": "OO공단",
+      "target": "중소·중견기업",
+      "supportArea": "CE, ISO 시험 비용",
+      "description": "유럽 규격 인증 및 시험성적서 취득 컨설팅",
+      "eligibility": "수출 희망 중소기업",
+      "applicationPeriod": "2026 상반기",
+      "url": "https://example.com/cert",
+      "keywords": "인증, 시험, 규격, CE, ISO"
+    },
+    {
+      "programName": "글로벌 디지털 홍보",
+      "agency": "OO원",
+      "target": "중소기업",
+      "supportArea": "영문 카탈로그, 영상 콘텐츠",
+      "description": "바이어용 디지털 브로셔 제작 지원",
+      "eligibility": "중소기업",
+      "applicationPeriod": "연중",
+      "url": "https://example.com/pr",
+      "keywords": "카탈로그, 홍보, 온라인, 마케팅"
+    }
+  ]
+}

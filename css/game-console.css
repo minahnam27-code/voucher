@@ -1,0 +1,789 @@
+/**
+ * 닌텐도/게임창 스타일 — 대형 스테이지·퀘스트 창·로딩·결과
+ */
+
+body.game-console-mode {
+  font-size: 17px;
+}
+
+body.game-console-mode .app-shell {
+  max-width: min(1520px, 96vw);
+  padding: 1rem clamp(1.25rem, 3vw, 2.5rem) 2.5rem;
+}
+
+body.game-console-mode header.brand {
+  margin-bottom: 0.75rem;
+  padding: 1rem 1.25rem;
+}
+
+body.game-console-mode .brand-title h1 {
+  font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+}
+
+/* ─── 슬림 단계 바 (픽셀 여정 맵 대신) ─── */
+.progress-track.is-quest-step-rail {
+  padding: 0.85rem 1rem 1rem;
+  margin-bottom: 1.25rem;
+  background: linear-gradient(180deg, #f8fbff 0%, #fff 100%);
+  border: 3px solid var(--px-border, #1a3278);
+  border-radius: 12px;
+  box-shadow: 4px 4px 0 rgba(26, 50, 120, 0.12);
+}
+
+.quest-step-rail-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  align-items: stretch;
+}
+
+.quest-step-pill {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  min-width: 4.5rem;
+  padding: 0.5rem 0.65rem;
+  border: 3px solid var(--px-border-soft, #2c4a8f);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--px-border, #1a3278);
+  font: inherit;
+  cursor: default;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+}
+
+button.quest-step-pill {
+  cursor: pointer;
+}
+
+button.quest-step-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 3px 3px 0 rgba(26, 50, 120, 0.15);
+}
+
+.quest-step-pill.is-active {
+  background: var(--px-border, #1a3278);
+  border-color: var(--px-border, #1a3278);
+  color: #fff;
+  box-shadow: 3px 3px 0 var(--px-gold, #f4c430);
+  transform: translateY(-1px);
+}
+
+.quest-step-pill.is-done:not(.is-active) {
+  border-color: var(--px-accent, #00b4d8);
+  background: #eef8ff;
+}
+
+.quest-step-pill.is-future:not(.is-active) {
+  opacity: 0.45;
+}
+
+.quest-step-pill-icon {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.quest-step-pill-label {
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1.2;
+  word-break: keep-all;
+}
+
+.quest-step-rail-hint {
+  margin: 0.75rem 0 0;
+  padding: 0;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--muted, #64748b);
+  text-align: center;
+}
+
+body.game-console-mode .progress-track.is-quest-step-rail {
+  margin-bottom: 1.25rem;
+}
+
+body.game-console-mode .quest-step-pill {
+  min-width: 5.25rem;
+  padding: 0.6rem 0.75rem;
+}
+
+body.game-console-mode .quest-step-pill-icon {
+  font-size: 1.35rem;
+}
+
+body.game-console-mode .quest-step-pill-label {
+  font-size: 0.78rem;
+}
+
+body.game-console-mode .quest-step-rail-hint {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--hcci-blue, #1a3278);
+}
+
+/* ─── 대형 여정 스테이지 (미사용) ─── */
+body.game-console-mode .progress-track.is-journey-stage {
+  margin-bottom: 1.25rem;
+}
+
+.pixel-journey-stage {
+  display: none !important;
+}
+
+body.game-console-mode .pixel-journey-stage {
+  border-width: 5px;
+  box-shadow: 6px 6px 0 var(--px-border, #1a3278);
+}
+
+body.game-console-mode .pixel-journey-stage-sky {
+  height: 56px;
+}
+
+body.game-console-mode .pixel-journey-stage-sky::before {
+  width: 28px;
+  height: 28px;
+  top: 10px;
+}
+
+body.game-console-mode .pixel-journey-stage-ground {
+  min-height: 168px;
+  padding: 1rem 0.75rem 0;
+}
+
+body.game-console-mode .journey-node.is-active .journey-player-sprite,
+body.game-console-mode .journey-node.is-active .journey-koriyo-svg {
+  width: 64px;
+  height: 64px;
+}
+
+body.game-console-mode .journey-node.is-active .journey-player {
+  min-width: 64px;
+  min-height: 64px;
+  filter: none;
+}
+
+body.game-console-mode .journey-path {
+  margin: 2.25rem 4.5rem 0 2rem;
+  gap: 0.35rem;
+}
+
+body.game-console-mode .journey-path::before {
+  bottom: 32px;
+  height: 10px;
+}
+
+body.game-console-mode .journey-node-marker {
+  width: 72px;
+  height: 76px;
+}
+
+body.game-console-mode .journey-node.is-active .journey-node-marker {
+  height: 88px;
+}
+
+body.game-console-mode .journey-player-sprite,
+body.game-console-mode .journey-koriyo-svg {
+  width: 64px;
+  height: 64px;
+}
+
+body.game-console-mode .journey-player-fallback {
+  font-size: 3rem;
+}
+
+body.game-console-mode .journey-node.is-done .journey-node-marker {
+  width: 52px;
+  height: 52px;
+}
+
+body.game-console-mode .journey-node-check {
+  font-size: 1.5rem;
+}
+
+body.game-console-mode .journey-node-emoji {
+  font-size: 1.65rem;
+}
+
+body.game-console-mode .journey-node-label {
+  font-size: 0.72rem;
+  max-width: 6.5rem;
+}
+
+body.game-console-mode .journey-stage-hint {
+  padding: 1rem 1.25rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  background: linear-gradient(180deg, rgba(42, 74, 48, 0.94) 0%, rgba(30, 56, 36, 0.98) 100%);
+  color: #fff9e8;
+}
+
+body.game-console-mode .journey-goal-flag {
+  height: 48px;
+}
+
+body.game-console-mode .journey-goal-flag::after {
+  width: 32px;
+  height: 20px;
+}
+
+body.game-console-mode .journey-goal-text {
+  font-size: 0.72rem;
+}
+
+/* ─── 게임 퀘스트 창 (메인 패널) ─── */
+.game-quest-arena {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-height: min(72vh, 720px);
+  padding: 0.5rem 0 2rem;
+}
+
+.game-quest-window {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: clamp(1.75rem, 4vw, 2.75rem) clamp(1.5rem, 4vw, 3rem);
+  background: linear-gradient(180deg, #fff 0%, #f4f9ff 48%, #eef6ff 100%);
+  border: 5px solid var(--px-border, #1a3278);
+  border-radius: 12px;
+  box-shadow: 8px 8px 0 var(--px-border, #1a3278);
+  position: relative;
+}
+
+.game-quest-window::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  height: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--px-accent, #00b4d8) 0 12px,
+    transparent 12px 20px
+  );
+  opacity: 0.35;
+  border-radius: 2px;
+}
+
+.game-quest-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.game-quest-chapter {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--px-border, #1a3278);
+  padding: 0.35rem 0.85rem;
+  border-radius: 6px;
+  box-shadow: 3px 3px 0 rgba(26, 50, 120, 0.25);
+  margin-bottom: 0.75rem;
+}
+
+.game-quest-title {
+  margin: 0 0 0.35rem;
+  font-size: clamp(1.65rem, 4vw, 2.35rem);
+  font-weight: 800;
+  color: var(--hcci-blue, #1a3278);
+  letter-spacing: -0.03em;
+}
+
+.game-quest-step-pill {
+  display: inline-block;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--px-accent, #00b4d8);
+}
+
+.game-quest-koriyo {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.75rem;
+}
+
+.game-quest-koriyo .koriyo-guide {
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(0.75rem, 2.5vw, 1.25rem);
+  width: 100%;
+  max-width: 42rem;
+  margin: 0;
+}
+
+.game-quest-koriyo .koriyo-guide-avatar {
+  width: auto;
+  height: auto;
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  box-shadow: none;
+  filter: none;
+  overflow: visible;
+  animation: koriyoGuideBob 1.2s ease-in-out infinite;
+}
+
+.game-quest-koriyo .koriyo-guide-img {
+  display: block;
+  width: clamp(112px, 16vw, 152px);
+  height: auto;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 14px rgba(26, 50, 120, 0.14));
+}
+
+.game-quest-koriyo .koriyo-guide-bubble {
+  flex: 1;
+  min-width: 0;
+  max-width: none;
+  text-align: left;
+  font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+  line-height: 1.55;
+  padding: 1rem 1.35rem;
+  border-width: 4px;
+}
+
+.game-quest-koriyo .koriyo-guide-bubble::after,
+.game-quest-koriyo .koriyo-guide-bubble::before {
+  left: -12px;
+  right: auto;
+  bottom: auto;
+  top: 50%;
+  transform: translateY(-50%);
+  border-width: 10px 12px 10px 0;
+  border-style: solid;
+  border-color: transparent var(--px-border, #1a3278) transparent transparent;
+  border-top-color: transparent;
+}
+
+.game-quest-koriyo .koriyo-guide-bubble::before {
+  left: -10px;
+  border-width: 8px 10px 8px 0;
+  border-right-color: #fff;
+  border-top-color: transparent;
+  z-index: 1;
+}
+
+@media (max-width: 540px) {
+  .game-quest-koriyo .koriyo-guide {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .game-quest-koriyo .koriyo-guide-bubble {
+    text-align: center;
+  }
+
+  .game-quest-koriyo .koriyo-guide-bubble::after,
+  .game-quest-koriyo .koriyo-guide-bubble::before {
+    left: 50%;
+    top: -12px;
+    transform: translateX(-50%);
+    border-width: 0 10px 12px 10px;
+    border-color: transparent transparent var(--px-border, #1a3278) transparent;
+    border-top-color: transparent;
+  }
+
+  .game-quest-koriyo .koriyo-guide-bubble::before {
+    top: -10px;
+    border-width: 0 8px 10px 8px;
+    border-bottom-color: #fff;
+    border-right-color: transparent;
+  }
+}
+
+.koriyo-guide--lg .koriyo-guide-avatar {
+  width: auto;
+  height: auto;
+}
+
+.koriyo-guide--lg .koriyo-guide-img {
+  width: clamp(120px, 18vw, 168px);
+  height: auto;
+  max-width: none;
+  max-height: none;
+}
+
+.koriyo-guide--lg .koriyo-guide-bubble {
+  font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+  padding: 1rem 1.35rem;
+}
+
+.company-sub-error {
+  text-align: center;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #c2410c;
+  margin: 0 0 0.5rem;
+}
+
+.quest-key-hint {
+  margin: 1rem 0 0;
+  text-align: center;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.journey-node.clickable {
+  cursor: pointer;
+}
+
+.journey-node.clickable:hover .journey-node-marker {
+  transform: translateY(-3px);
+  transition: transform 0.15s ease;
+}
+
+.journey-node.clickable:focus-visible {
+  outline: 3px solid var(--px-gold, #f4c430);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+body.game-console-mode .upload-zone.quest-upload {
+  padding: 1.5rem;
+  border-width: 4px;
+  font-size: 1.05rem;
+}
+
+body.game-console-mode .upload-zone.quest-upload input[type="file"] {
+  margin-top: 1rem;
+}
+
+.game-quest-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 640px;
+  margin: 0 auto 2rem;
+  width: 100%;
+}
+
+.game-quest-fields .field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.game-quest-fields .field > span:first-child,
+.game-quest-fields .field {
+  font-size: clamp(1.1rem, 2vw, 1.3rem);
+  font-weight: 700;
+  color: var(--hcci-blue, #1a3278);
+}
+
+.game-quest-fields .field .hint {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--muted, #64748b);
+}
+
+.game-quest-fields input,
+.game-quest-fields textarea {
+  width: 100%;
+  font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+  padding: 1rem 1.15rem;
+  border: 4px solid var(--px-border-soft, #2c4a8f);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: inset 3px 3px 0 rgba(26, 50, 120, 0.05);
+  font-family: inherit;
+  line-height: 1.45;
+}
+
+.game-quest-fields textarea {
+  min-height: 160px;
+  resize: vertical;
+}
+
+.game-quest-fields input:focus,
+.game-quest-fields textarea:focus {
+  border-color: var(--px-accent, #00b4d8);
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(0, 180, 216, 0.25);
+}
+
+.game-quest-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+.game-quest-nav .btn {
+  min-width: 140px;
+  min-height: 56px;
+  font-size: 1.1rem;
+  padding: 0.85rem 1.75rem;
+  border-width: 4px;
+}
+
+.game-quest-nav .btn-primary {
+  min-width: 180px;
+  font-size: 1.15rem;
+}
+
+/* ─── 대형 로딩 아레나 ─── */
+.game-loading-arena {
+  min-height: min(75vh, 780px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.game-loading-window {
+  width: 100%;
+  max-width: 880px;
+  text-align: center;
+  padding: clamp(2rem, 5vw, 3.5rem) clamp(1.5rem, 4vw, 2.5rem);
+  background: linear-gradient(180deg, #1a3278 0%, #2c4a8f 40%, #3d5fa8 100%);
+  border: 5px solid #0d1f4a;
+  border-radius: 14px;
+  box-shadow: 8px 8px 0 #0d1f4a;
+  color: #fff;
+}
+
+.game-loading-koriyo-wrap {
+  margin: 0 auto 1.5rem;
+  width: auto;
+  height: auto;
+  animation: koriyoLoadingBounce 0.9s ease-in-out infinite;
+}
+
+.game-loading-koriyo-wrap .koriyo-mascot {
+  display: block;
+  width: clamp(120px, 20vw, 160px);
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.35));
+}
+
+.game-loading-title {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 800;
+}
+
+.game-loading-sub {
+  margin: 0 0 2rem;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  opacity: 0.92;
+}
+
+.game-loading-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  text-align: left;
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.game-loading-steps li {
+  font-size: clamp(1.05rem, 2vw, 1.2rem);
+  font-weight: 600;
+  padding: 1rem 1.25rem 1rem 3rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 3px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  position: relative;
+  opacity: 0.45;
+  transition: opacity 0.3s, background 0.3s, transform 0.3s;
+}
+
+.game-loading-steps li::before {
+  content: "○";
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.25rem;
+}
+
+.game-loading-steps li.active {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.2);
+  border-color: var(--px-gold, #f4c430);
+  transform: scale(1.02);
+}
+
+.game-loading-steps li.active::before {
+  content: "▶";
+  color: var(--px-gold, #f4c430);
+}
+
+.game-loading-bar {
+  margin-top: 2rem;
+  height: 14px;
+  background: rgba(0, 0, 0, 0.25);
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.game-loading-bar-fill {
+  height: 100%;
+  width: 20%;
+  background: linear-gradient(90deg, var(--px-gold, #f4c430), #ffe566);
+  transition: width 0.5s ease;
+  animation: loadingBarPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes loadingBarPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.75;
+  }
+}
+
+/* ─── 대형 결과 ─── */
+body.game-console-mode .results-wrap.pixel-results {
+  max-width: 1200px;
+  margin: 0 auto;
+  border-width: 5px;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+body.game-console-mode .mission-clear-scene {
+  padding: clamp(2rem, 5vw, 3rem) clamp(1.25rem, 3vw, 2rem);
+  margin-bottom: 2rem;
+}
+
+body.game-console-mode .mission-clear-title {
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+body.game-console-mode .mission-clear-label {
+  font-size: clamp(0.75rem, 2vw, 1rem);
+}
+
+body.game-console-mode .mission-goal-koriyo .koriyo-clear-img {
+  width: clamp(100px, 16vw, 140px);
+  height: clamp(100px, 16vw, 140px);
+}
+
+body.game-console-mode .results-intro {
+  font-size: 1.15rem;
+  margin-bottom: 2rem;
+}
+
+body.game-console-mode .results-section {
+  margin-bottom: 2.5rem;
+  padding: 1.5rem 1.25rem;
+  background: rgba(255, 255, 255, 0.6);
+  border: 4px solid var(--px-border-soft, #2c4a8f);
+  border-radius: 12px;
+  box-shadow: 4px 4px 0 rgba(26, 50, 120, 0.12);
+}
+
+body.game-console-mode .results-section h3 {
+  font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+  padding: 0.65rem 1rem;
+}
+
+body.game-console-mode .game-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.25rem;
+}
+
+body.game-console-mode .game-stat-grid .game-stat-item {
+  padding: 1.25rem 1rem;
+}
+
+body.game-console-mode .game-stat-grid .game-stat-item strong {
+  font-size: 1rem;
+}
+
+body.game-console-mode .game-stat-grid .game-stat-item span {
+  font-size: 1.15rem;
+  margin-top: 0.5rem;
+}
+
+body.game-console-mode .quest-weak-list li {
+  padding: 1.15rem 1.25rem;
+  font-size: 1.05rem;
+  margin-bottom: 0.85rem;
+}
+
+body.game-console-mode .quest-reward-card {
+  padding: 1.35rem 1.5rem;
+  margin-bottom: 1.25rem;
+  font-size: 1.02rem;
+}
+
+body.game-console-mode .quest-reward-card strong {
+  font-size: 1.2rem;
+}
+
+body.game-console-mode .game-stage-content {
+  min-height: 0;
+}
+
+/* 설문 풀스크린 확대 */
+body.game-console-mode.survey-app-mode .survey-inner-card {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+body.game-console-mode.survey-app-mode .survey-question-text {
+  font-size: clamp(1.25rem, 3vw, 1.65rem);
+}
+
+body.game-console-mode.survey-app-mode .survey-option-btn {
+  font-size: 1.1rem;
+  padding: 1rem 1.15rem;
+  min-height: 56px;
+}
+
+body.game-console-mode.survey-app-mode .survey-progress-header {
+  padding: 1.25rem 1.5rem;
+}
+
+@media (max-width: 900px) {
+  body.game-console-mode .journey-path {
+    margin: 2rem 2rem 0 1.25rem;
+    gap: 0.15rem;
+  }
+
+  body.game-console-mode .journey-node-marker {
+    width: 52px;
+    height: 56px;
+  }
+
+  body.game-console-mode .journey-player,
+  body.game-console-mode .journey-player-sprite {
+    width: 48px;
+    height: 48px;
+  }
+
+  body.game-console-mode .journey-node-label {
+    font-size: 0.55rem;
+  }
+
+  .game-quest-arena {
+    min-height: auto;
+  }
+}

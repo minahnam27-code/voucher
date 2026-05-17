@@ -1,0 +1,6 @@
+{
+  "weaknesses": [
+    { "key": "buyerDiscovery", "label": "바이어 발굴", "score": 2, "reason": "테스트" }
+  ],
+  "programs": []
+}

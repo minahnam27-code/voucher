@@ -1,0 +1,387 @@
+/* 화성상공회의소 브랜드 · 넓은 레이아웃 · 코리요 마스코트 */
+
+:root {
+  --hcci-blue: #1a3278;
+  --hcci-cyan: #00b4d8;
+  --hcci-purple: #5b4bb7;
+  --bg-top: #e6f4fc;
+  --bg-bottom: #f0f4ff;
+  --card: #ffffff;
+  --primary: #2563eb;
+  --primary-dark: #1a3278;
+  --accent: #00b4d8;
+  --accent-soft: #d4f1f9;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #dbe7f5;
+  --shadow: 0 12px 40px rgba(26, 50, 120, 0.1);
+  --radius: 20px;
+  --radius-sm: 14px;
+  --shell-max: 1280px;
+}
+
+body {
+  background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-bottom) 50%, #fafcff 100%);
+}
+
+.app-shell {
+  max-width: var(--shell-max);
+  margin: 0 auto;
+  padding: 1rem clamp(1rem, 3vw, 2rem) 2.5rem;
+}
+
+header.brand {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+  padding: 0.85rem 1.1rem;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+}
+
+.brand-logos {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.logo-cci {
+  height: 40px;
+  width: auto;
+  max-width: 200px;
+  object-fit: contain;
+  display: block;
+}
+
+.logo-partner,
+.koriyo-mascot {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.brand-title h1 {
+  font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+  color: var(--hcci-blue);
+}
+
+.brand-badge {
+  background: linear-gradient(90deg, rgba(0, 180, 216, 0.15), rgba(91, 75, 183, 0.12));
+  border-color: rgba(0, 180, 216, 0.35);
+  color: var(--hcci-blue);
+}
+
+.progress-track {
+  border-radius: var(--radius);
+  padding: 0.85rem 1rem;
+}
+
+.layout-grid.with-guide {
+  gap: 1.25rem;
+}
+
+@media (min-width: 900px) {
+  .layout-grid.with-guide {
+    grid-template-columns: minmax(0, 1fr) 260px;
+  }
+}
+
+.card {
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  border-radius: var(--radius);
+}
+
+button.btn-primary {
+  background: linear-gradient(120deg, var(--hcci-blue), var(--primary));
+  box-shadow: 0 8px 24px rgba(26, 50, 120, 0.28);
+}
+
+/* 랜딩 — 넓은 히어로 */
+.landing-card {
+  padding: 0;
+  overflow: hidden;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+.landing-hero-grid {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  background: linear-gradient(135deg, #fff 0%, #f0f7ff 45%, #e8f8fc 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+@media (min-width: 768px) {
+  .landing-hero-grid {
+    grid-template-columns: 200px 1fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .landing-hero-grid {
+    grid-template-columns: 240px 1fr;
+  }
+}
+
+.landing-mascot-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.landing-mascot-wrap .koriyo-mascot {
+  width: clamp(120px, 16vw, 180px);
+  height: auto;
+  max-height: 200px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 20px rgba(26, 50, 120, 0.12));
+}
+
+.landing-mascot-caption {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--hcci-cyan);
+  text-align: center;
+}
+
+.hero-title {
+  font-size: clamp(1.65rem, 4vw, 2.25rem);
+  color: var(--hcci-blue);
+}
+
+.landing-pill {
+  background: #fff;
+  border-color: rgba(0, 180, 216, 0.35);
+}
+
+.landing-body {
+  padding: 0 0 0.5rem;
+}
+
+.landing-features {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 700px) {
+  .landing-features {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.koriyo-panel .koriyo-img-wrap {
+  width: 100px;
+  height: 100px;
+  background: linear-gradient(145deg, #e8f8fc, #f0f4ff);
+}
+
+.koriyo-panel .koriyo-mascot {
+  width: 88px;
+  height: 100px;
+}
+
+/* Comtrade 결과 */
+.comtrade-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  margin-bottom: 0.65rem;
+}
+
+.comtrade-status.live {
+  background: #d4f5e4;
+  color: #1a5c4d;
+}
+
+.comtrade-status.mock {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.comtrade-status.error {
+  background: #fde2e7;
+  color: #9b2c3d;
+}
+
+.chart-wrap {
+  max-height: 340px;
+  min-height: 220px;
+}
+
+.chart-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--hcci-blue, #1a3278);
+  margin: 0.5rem 0 0.35rem;
+}
+
+.comtrade-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: clamp(1rem, 2.5vw, 1.35rem);
+}
+
+.comtrade-card-head {
+  margin-bottom: 0.75rem;
+}
+
+.comtrade-card-title {
+  margin: 0.5rem 0 0.25rem;
+  font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+  font-weight: 800;
+  color: var(--hcci-blue, #1a3278);
+  line-height: 1.35;
+}
+
+.comtrade-card-meta {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.comtrade-summary,
+.comtrade-opportunity,
+.comtrade-risks {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--text, #1e293b);
+  margin: 0.65rem 0;
+}
+
+.comtrade-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: 0.65rem;
+  margin: 0.85rem 0;
+  padding: 0;
+}
+
+.comtrade-stat-grid > div {
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, #f7fbff, #eef6ff);
+  border: 1px solid #dbe7f5;
+}
+
+.comtrade-stat-grid dt {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin: 0 0 0.2rem;
+}
+
+.comtrade-stat-grid dd {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--hcci-blue, #1a3278);
+}
+
+.comtrade-region-table {
+  margin-top: 0.65rem;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.comtrade-disclaimer {
+  margin-top: 0.85rem;
+  font-size: 0.85rem;
+}
+
+.comtrade-refetch-form {
+  margin: 0 0 1.1rem;
+  padding: 1rem 1.1rem;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, #f0f7ff 0%, #eef9fc 100%);
+  border: 2px dashed rgba(26, 50, 120, 0.22);
+}
+
+.comtrade-refetch-lead {
+  margin: 0 0 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--hcci-blue, #1a3278);
+  line-height: 1.45;
+}
+
+.comtrade-refetch-fields {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+@media (min-width: 560px) {
+  .comtrade-refetch-fields {
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+  }
+}
+
+.comtrade-refetch-fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--hcci-blue, #1a3278);
+}
+
+.comtrade-refetch-fields input {
+  font-size: 1rem;
+  padding: 0.55rem 0.65rem;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: #fff;
+}
+
+.comtrade-refetch-form .btn {
+  width: 100%;
+  max-width: 16rem;
+}
+
+.comtrade-refetch-form .company-sub-error {
+  margin-top: 0.65rem;
+}
+
+.market-fit-box {
+  margin-top: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(120deg, #f7fbff, #eef9fc);
+  border: 1px solid var(--border);
+}
+
+.market-fit-box ul {
+  margin: 0.4rem 0 0;
+  padding-left: 1.1rem;
+  font-size: 0.88rem;
+  color: var(--text);
+}
+
+.chart-empty {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+  background: #f8fafc;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--border);
+}

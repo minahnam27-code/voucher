@@ -1,0 +1,24 @@
+{
+  "weaknesses": [
+    { "key": "exportOperations", "label": "수출실무(구 body)", "score": 1, "reason": "body 쪽 최저점으로 정렬되면 이 라벨이 먼저 나올 수 있음" }
+  ],
+  "diagnosis": {
+    "scores": { "marketing": 3, "globalNetwork": 3, "exportOperations": 4, "certificationTrust": 4 },
+    "weaknesses": [
+      { "key": "buyerDiscovery", "label": "바이어 발굴(diagnosis)", "score": 2, "reason": "diagnosis 쪽 부족역량" }
+    ]
+  },
+  "programs": [
+    {
+      "programName": "전시회 바이어 매칭",
+      "agency": "OO무역관",
+      "target": "중소기업",
+      "supportArea": "해외전시회, 바이어 상담",
+      "description": "무역사절단 및 1:1 매칭",
+      "eligibility": "수출초보 기업 우대",
+      "applicationPeriod": "2026-02 ~ 2026-05",
+      "url": "https://example.com/match",
+      "keywords": "전시회, 바이어, 매칭"
+    }
+  ]
+}

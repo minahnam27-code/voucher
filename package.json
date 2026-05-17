@@ -1,0 +1,13 @@
+{
+  "name": "koriyo-export-diagnosis",
+  "private": true,
+  "description": "코리요 수출준비 진단소 (정적 UI + Vercel Serverless API)",
+  "scripts": {
+    "dev": "node scripts/local-dev-server.js",
+    "verify": "node scripts/verify-setup.js",
+    "test:match": "node scripts/run-match-programs-tests.js"
+  },
+  "devDependencies": {
+    "dotenv": "^16.4.7"
+  }
+}

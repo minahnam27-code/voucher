@@ -1,0 +1,992 @@
+/* ═══ 게임형 설문 — 풀스크린 앱 레이아웃 ═══ */
+
+/* 설문 단계: 외부 여백 제거, 뷰포트 전체 사용 */
+body.survey-app-mode {
+  overflow-x: hidden;
+  background: linear-gradient(165deg, #dceefb 0%, #e8e4f8 42%, #f4f7fb 100%);
+}
+
+body.survey-app-mode .app-shell {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+body.survey-app-mode header.brand {
+  margin: 0;
+  flex-shrink: 0;
+  padding: 0.6rem 1rem;
+  padding-top: max(0.6rem, env(safe-area-inset-top, 0px));
+  padding-left: max(1rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1rem, env(safe-area-inset-right, 0px));
+  border-bottom: 1px solid rgba(219, 231, 245, 0.9);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+}
+
+body.survey-app-mode .brand-title h1 {
+  font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+}
+
+body.survey-app-mode .brand-logos .logo-partner {
+  width: 36px;
+  height: 36px;
+}
+
+body.survey-app-mode .progress-track {
+  margin: 0;
+  flex-shrink: 0;
+  border-radius: 0;
+  border-left: none;
+  border-right: none;
+  box-shadow: none;
+  padding: 0.5rem 0.75rem;
+  padding-left: max(0.75rem, env(safe-area-inset-left, 0px));
+  padding-right: max(0.75rem, env(safe-area-inset-right, 0px));
+  background: rgba(255, 255, 255, 0.92);
+}
+
+body.survey-app-mode .layout-grid {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+body.survey-app-mode .layout-grid.survey-game-mode {
+  grid-template-columns: 1fr;
+}
+
+body.survey-app-mode .layout-grid.survey-game-mode .koriyo-panel {
+  display: none;
+}
+
+body.survey-app-mode #mainSteps {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+body.survey-app-mode #mainSteps > .survey-game-shell {
+  flex: 1;
+  min-height: 0;
+}
+
+/* 설문 루트: 100dvh 풀스크린 */
+.survey-game-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100dvh;
+  min-height: 100vh;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.survey-game-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* 모바일: 세로 — 캐릭터(컴팩트) → 질문 */
+.survey-game-main {
+  order: 2;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
+.survey-main-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding: 0;
+  padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+}
+
+.survey-progress-header {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 1rem 1.25rem 0.75rem;
+  padding-left: max(1.25rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1.25rem, env(safe-area-inset-right, 0px));
+  background: rgba(255, 255, 255, 0.55);
+  border-bottom: 1px solid rgba(219, 231, 245, 0.8);
+}
+
+.survey-main-card {
+  padding: 0 1rem 1rem;
+  padding-left: max(1rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1rem, env(safe-area-inset-right, 0px));
+}
+
+.survey-inner-card {
+  background: rgba(255, 255, 255, 0.96);
+  border: 3px solid #1a3278;
+  border-radius: 8px;
+  box-shadow: 4px 4px 0 #1a3278;
+  padding: 1.25rem;
+}
+
+.survey-quest-card {
+  position: relative;
+}
+
+.survey-quest-label {
+  display: inline-block;
+  margin: 0 0 0.5rem;
+  padding: 0.25rem 0.55rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #1a3278;
+  background: linear-gradient(180deg, #fff9e0, #f4c430);
+  border: 2px solid #1a3278;
+  border-radius: 4px;
+  box-shadow: 2px 2px 0 #1a3278;
+}
+
+/* CharacterTrack — 모바일 compact */
+.character-track-panel {
+  order: 1;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  position: relative;
+  top: auto;
+}
+
+.character-track-scene {
+  padding: 0.65rem 0.75rem 0;
+  padding-left: max(0.75rem, env(safe-area-inset-left, 0px));
+  padding-right: max(0.75rem, env(safe-area-inset-right, 0px));
+}
+
+.character-track-meta {
+  padding: 0.65rem 1rem 0.75rem;
+  padding-left: max(1rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1rem, env(safe-area-inset-right, 0px));
+  background: rgba(255, 255, 255, 0.5);
+  border-bottom: 1px solid rgba(219, 231, 245, 0.85);
+}
+
+/* 데스크톱: 2단 — 질문 | 캐릭터 풀height 패널 */
+@media (min-width: 1024px) {
+  .survey-game-body {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .survey-game-main {
+    order: 1;
+    flex: 1;
+    min-width: 0;
+    border-right: 1px solid rgba(219, 231, 245, 0.9);
+  }
+
+  .character-track-panel {
+    order: 2;
+    flex: 0 0 min(420px, 38vw);
+    width: min(420px, 38vw);
+    max-width: 480px;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(8px);
+    border-left: 1px solid rgba(219, 231, 245, 0.9);
+  }
+
+  .character-track-scene {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+  }
+
+  .character-track-scene .pixel-export-scene {
+    width: 100%;
+    max-height: min(420px, 55vh);
+  }
+
+  .character-track-meta {
+    flex-shrink: 0;
+    border-bottom: none;
+    border-top: 1px solid rgba(219, 231, 245, 0.85);
+    background: rgba(255, 255, 255, 0.72);
+  }
+
+  .survey-progress-header {
+    padding: 1.25rem 1.5rem 1rem;
+  }
+
+  .survey-main-card {
+    padding: 0 1.5rem 1.5rem;
+  }
+
+  .survey-inner-card {
+    padding: 1.5rem;
+  }
+}
+
+/* 모바일 compact 픽셀 씬 */
+@media (max-width: 1023px) {
+  .character-track-scene .pixel-export-sky {
+    height: 52px;
+  }
+
+  .character-track-scene .pixel-export-street {
+    height: 88px;
+  }
+
+  .character-track-scene .pixel-koriyo-traveler {
+    bottom: 14px;
+  }
+
+  .character-track-scene .pixel-koriyo-suit {
+    width: 44px;
+    height: 50px;
+  }
+
+  .character-track-scene .pixel-koriyo-img {
+    width: 44px;
+    height: 44px;
+  }
+
+  .character-track-scene .pixel-speech-pct {
+    font-size: 0.45rem;
+  }
+
+  .character-track-scene .pixel-speech-sub {
+    font-size: 0.32rem;
+  }
+
+  .character-track-meta .character-track-desc {
+    display: none;
+  }
+
+  .pixel-milestone-list {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 0.35rem;
+    padding-bottom: 0.25rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .pixel-milestone {
+    flex: 0 0 auto;
+    min-width: 5.5rem;
+  }
+
+  .pixel-milestone span {
+    white-space: nowrap;
+  }
+}
+
+/* 모바일 터치 버튼 */
+@media (max-width: 1023px) {
+  .survey-game-shell .btn {
+    min-height: 44px;
+    padding-top: 0.65rem;
+    padding-bottom: 0.65rem;
+  }
+
+  .survey-option-btn {
+    min-height: 44px;
+  }
+}
+
+.survey-nav-row--center {
+  justify-content: center;
+}
+
+/* ─── 픽셀 수출 거리 씬 (성수 픽셀 게임 느낌) ─── */
+.pixel-export-scene {
+  --pixel-border: #1a2332;
+  --pixel-shadow: 4px 4px 0 var(--pixel-border);
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  border: 4px solid var(--pixel-border);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: var(--pixel-shadow);
+  background: #1a2332;
+}
+
+.pixel-export-sky {
+  position: relative;
+  height: 88px;
+  background: linear-gradient(180deg, #5eb8ff 0%, #9ed4ff 45%, #c8e8ff 100%);
+}
+
+.pixel-sun {
+  position: absolute;
+  top: 14px;
+  right: 18%;
+  width: 28px;
+  height: 28px;
+  background: #ffe566;
+  border: 3px solid #e6b800;
+  box-shadow: inset -4px -4px 0 rgba(0, 0, 0, 0.08);
+}
+
+.pixel-cloud {
+  position: absolute;
+  width: 32px;
+  height: 14px;
+  background: #fff;
+  border-radius: 2px;
+  box-shadow: 10px 0 0 #fff, 20px -3px 0 #fff, 30px 0 0 #fff;
+  opacity: 0.95;
+}
+
+.pixel-cloud.px-c1 {
+  top: 20px;
+  left: 8%;
+}
+.pixel-cloud.px-c2 {
+  top: 36px;
+  left: 42%;
+  transform: scale(0.9);
+}
+.pixel-cloud.px-c3 {
+  top: 12px;
+  left: 72%;
+  transform: scale(0.75);
+}
+
+.pixel-export-street {
+  position: relative;
+  height: 140px;
+  background: linear-gradient(180deg, #6dbf6d 0%, #4fa84f 100%);
+  border-top: 4px solid #3d8b3d;
+}
+
+.pixel-export-path {
+  position: absolute;
+  left: 6%;
+  right: 22%;
+  top: 58%;
+  height: 10px;
+  transform: translateY(-50%);
+  background: repeating-linear-gradient(90deg, #e8d4a8 0 10px, #c9b07a 10px 20px);
+  border: 2px solid #8b6914;
+  border-radius: 2px;
+  z-index: 1;
+}
+
+/* 왼쪽 벽돌 건물 */
+.pixel-bld--office {
+  position: absolute;
+  left: 2%;
+  bottom: 28px;
+  width: 72px;
+  z-index: 2;
+}
+
+.pixel-bld-roof {
+  height: 14px;
+  background: #8b4513;
+  border: 2px solid var(--pixel-border);
+  margin-bottom: -2px;
+  box-shadow: inset 0 -4px 0 #6b3410;
+}
+
+.pixel-bld-wall {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+  padding: 6px;
+  background: #c97b63;
+  border: 2px solid var(--pixel-border);
+}
+
+.pixel-bld-wall span {
+  display: block;
+  height: 10px;
+  background: #87ceeb;
+  border: 1px solid #5a9ec9;
+}
+
+.pixel-bld-wall span:nth-child(odd) {
+  background: #f0e6d8;
+  border-color: #c4b8a8;
+}
+
+.pixel-bld-door {
+  width: 18px;
+  height: 22px;
+  margin: -2px auto 0;
+  background: #4a3728;
+  border: 2px solid var(--pixel-border);
+}
+
+/* 가로등 */
+.pixel-street-lamp {
+  position: absolute;
+  left: 22%;
+  bottom: 32px;
+  width: 6px;
+  height: 48px;
+  background: #4a5568;
+  border: 2px solid var(--pixel-border);
+  z-index: 2;
+}
+
+.pixel-street-lamp::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: -6px;
+  width: 18px;
+  height: 12px;
+  background: #ffd93d;
+  border: 2px solid var(--pixel-border);
+  box-shadow: 0 0 12px rgba(255, 217, 61, 0.6);
+}
+
+/* 파란 화살표 (진행에 따라 길어짐) */
+.pixel-export-arrow {
+  position: absolute;
+  left: 18%;
+  right: 28%;
+  top: 42%;
+  height: 16px;
+  z-index: 3;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  width: var(--arrow-width, 40%);
+  max-width: 62%;
+  transition: width 0.55s cubic-bezier(0.34, 1.2, 0.64, 1);
+}
+
+.pixel-arrow-shaft {
+  flex: 1;
+  height: 8px;
+  background: #3d7aed;
+  border: 2px solid #1e4fa8;
+  box-shadow: 0 2px 0 #153a7a;
+}
+
+.pixel-arrow-head {
+  width: 0;
+  height: 0;
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+  border-left: 14px solid #3d7aed;
+  filter: drop-shadow(2px 2px 0 #153a7a);
+  margin-left: -2px;
+}
+
+/* 수출 목적지 — 글로벌 샵 */
+.pixel-destination {
+  position: absolute;
+  right: 3%;
+  bottom: 18px;
+  width: 88px;
+  z-index: 4;
+  text-align: center;
+}
+
+.pixel-shop-awning {
+  height: 16px;
+  background: repeating-linear-gradient(90deg, #ff6b6b 0 8px, #fff 8px 16px);
+  border: 2px solid var(--pixel-border);
+  margin-bottom: -2px;
+}
+
+.pixel-shop-front {
+  background: #f5e6d3;
+  border: 3px solid var(--pixel-border);
+  padding: 8px 6px 6px;
+  min-height: 52px;
+}
+
+.pixel-shop-window {
+  height: 22px;
+  background: linear-gradient(180deg, #a8d8ff, #6eb5e8);
+  border: 2px solid #3d7aed;
+  margin-bottom: 4px;
+}
+
+.pixel-shop-door {
+  width: 28px;
+  height: 20px;
+  margin: 0 auto;
+  background: #5c4033;
+  border: 2px solid var(--pixel-border);
+}
+
+.pixel-shop-sign {
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.42rem;
+  line-height: 1.5;
+  color: #1a3a5c;
+  margin-top: 4px;
+  text-shadow: 1px 1px 0 #fff;
+}
+
+/* 코리요 — 양복 + 픽셀 렌더 */
+.pixel-koriyo-traveler {
+  position: absolute;
+  left: var(--traveler-left, 12%);
+  bottom: 22px;
+  transform: translateX(-50%);
+  z-index: 6;
+  transition: left 0.6s cubic-bezier(0.34, 1.25, 0.64, 1);
+  animation: koriyoWalkBob 0.9s ease-in-out infinite;
+}
+
+@keyframes koriyoWalkBob {
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-3px);
+  }
+}
+
+.pixel-speech-bubble {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: 6px;
+  min-width: 72px;
+  padding: 8px 10px;
+  background: #fff;
+  border: 3px solid var(--pixel-border);
+  border-radius: 4px;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.2);
+  text-align: center;
+  white-space: nowrap;
+  animation: bubblePop 0.35s ease;
+}
+
+.pixel-speech-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 10px solid var(--pixel-border);
+}
+
+.pixel-speech-bubble::before {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 8px solid #fff;
+  z-index: 1;
+}
+
+@keyframes bubblePop {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+}
+
+.pixel-speech-pct {
+  display: block;
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.55rem;
+  color: #3d7aed;
+  line-height: 1.4;
+}
+
+.pixel-speech-sub {
+  display: block;
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.38rem;
+  color: #1a5c4d;
+  margin-top: 4px;
+}
+
+.pixel-koriyo-suit {
+  position: relative;
+  width: 64px;
+  height: 72px;
+  filter: drop-shadow(3px 3px 0 rgba(26, 50, 120, 0.15));
+}
+
+.pixel-koriyo-img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  position: relative;
+  z-index: 2;
+}
+
+/* 실제 코리요 PNG 사용 시 오버레이 숨김 */
+.pixel-suit-jacket,
+.pixel-suit-tie,
+.pixel-suit-shoes {
+  display: none;
+}
+
+.pixel-koriyo-fallback {
+  display: none;
+  font-size: 48px;
+  line-height: 64px;
+  text-align: center;
+}
+
+.pixel-koriyo-suit.is-fallback .pixel-koriyo-img,
+.pixel-koriyo-suit.is-fallback .pixel-suit-jacket,
+.pixel-koriyo-suit.is-fallback .pixel-suit-tie,
+.pixel-koriyo-suit.is-fallback .pixel-suit-shoes {
+  display: none;
+}
+
+.pixel-koriyo-suit.is-fallback .pixel-koriyo-fallback {
+  display: block;
+}
+
+.pixel-export-hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.65rem;
+  background: #1a2332;
+  color: #b8f0e3;
+  font-size: 0.72rem;
+  border-top: 3px solid #0d1219;
+}
+
+.pixel-hud-left {
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.pixel-hud-pct {
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.42rem;
+  color: #fff;
+  text-align: right;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+/* 여정 마일스톤 */
+.character-track-stage-label {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin: 0 0 0.35rem;
+}
+
+.character-track-stage-icon {
+  font-size: 1.15rem;
+  margin-right: 0.2rem;
+}
+
+.character-track-desc {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin: 0 0 0.85rem;
+  line-height: 1.45;
+}
+
+.pixel-milestone-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.pixel-milestone {
+  font-size: 0.72rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: 6px;
+  border: 2px solid #dbe7f5;
+  background: #fff;
+  color: var(--muted);
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.pixel-milestone span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pixel-milestone.is-done {
+  border-color: #5b8def;
+  background: rgba(91, 141, 239, 0.12);
+  color: var(--primary-dark);
+  font-weight: 600;
+}
+
+.pixel-milestone.is-current {
+  border-color: #7dd3c0;
+  background: rgba(125, 211, 192, 0.2);
+  color: #1a5c4d;
+  font-weight: 700;
+  box-shadow: 0 0 0 2px rgba(125, 211, 192, 0.35);
+}
+
+/* 설문 본문 */
+.survey-progress-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.survey-progress-title {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.survey-progress-title strong {
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.survey-stage-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: #1a5c4d;
+  white-space: nowrap;
+}
+
+.survey-pct-badge {
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.5rem;
+  background: #1a2332;
+  color: #7dd3c0;
+}
+
+.survey-section-tag {
+  display: inline-block;
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--primary-dark);
+  background: rgba(91, 141, 239, 0.1);
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+}
+
+.survey-progress-bar-wrap {
+  height: 10px;
+  background: #e6eef8;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 0.65rem;
+}
+
+.survey-progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--primary));
+  border-radius: 999px;
+  transition: width 0.45s cubic-bezier(0.34, 1.2, 0.64, 1);
+}
+
+.survey-question-card {
+  animation: surveyFadeIn 0.35s ease;
+}
+
+@keyframes surveyFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.survey-question-text {
+  margin: 0 0 1rem;
+  font-size: 1.08rem;
+  line-height: 1.45;
+}
+
+.survey-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.survey-option-btn {
+  text-align: left;
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border-radius: 6px;
+  border: 3px solid #c5d3e8;
+  box-shadow: 3px 3px 0 #c5d3e8;
+  background: #fff;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s, border-color 0.12s, background 0.12s;
+}
+
+.survey-option-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 #9bb8e8;
+  border-color: #2563eb;
+  background: #f5f9ff;
+}
+
+.survey-option-btn.selected {
+  border-color: #1a3278;
+  background: linear-gradient(135deg, #eef8ff, #fff9e6);
+  box-shadow: 4px 4px 0 #1a3278;
+  font-weight: 700;
+  color: #1a3278;
+}
+
+.survey-option-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #1a3278;
+}
+
+.survey-nav-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+
+/* CompletionCard */
+.survey-completion-card {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  animation: surveyFadeIn 0.4s ease;
+}
+
+.survey-completion-banner {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  animation: surveyPop 0.5s ease;
+}
+
+@keyframes surveyPop {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.survey-completion-card h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.35rem;
+  color: var(--primary-dark);
+}
+
+.survey-completion-summary {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin: 0 0 1.25rem;
+}
+
+.survey-confetti {
+  position: relative;
+  height: 4px;
+  margin-bottom: 1rem;
+  overflow: hidden;
+}
+
+.survey-confetti span {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  animation: confettiFall 1.2s ease infinite;
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translateY(-10px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(20px) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+.survey-confetti span:nth-child(1) {
+  left: 15%;
+  background: #5b8def;
+}
+.survey-confetti span:nth-child(2) {
+  left: 35%;
+  background: #7dd3c0;
+  animation-delay: 0.15s;
+}
+.survey-confetti span:nth-child(3) {
+  left: 55%;
+  background: #ffd166;
+  animation-delay: 0.3s;
+}
+.survey-confetti span:nth-child(4) {
+  left: 75%;
+  background: #ff6b8a;
+  animation-delay: 0.1s;
+}

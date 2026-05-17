@@ -1,0 +1,7 @@
+# 환경·비밀 (로컬)
+.env.local
+.env*.local
+.env
+# OS
+.DS_Store
+Thumbs.db
